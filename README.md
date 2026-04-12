@@ -52,5 +52,5 @@ O site perpassa as seções essenciais do movimento técnico:
 ---
 
 <p align="center">
-  Coded by <b>IFSertãoPE</b> • Transformando dados em Justiça Tecnológica.
+  Create by <b>Victor Kauê</b> and <b>Giselle Novaes</b> • Transformando dados em Justiça Tecnológica.
 </p>
