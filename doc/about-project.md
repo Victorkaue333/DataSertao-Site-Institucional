@@ -1,5 +1,7 @@
 # DataSertão: Formação em Machine Learning e Fomento à Pesquisa em Ciência de Dados
 
+Aqui está a documentação detalhada do projeto de extensão "DataSertão", que visa capacitar estudantes e profissionais do Semiárido Pernambucano em Machine Learning, utilizando o ecossistema Python. O projeto é uma iniciativa do IFSertãoPE para promover a justiça tecnológica e fixar talentos no interior, culminando na criação de um Grupo de Pesquisa em Ciência de Dados.
+
 ## Resumo:
 
 O projeto "DataSertão" surge para romper a barreira da concentração tecnológica nos grandes centros, trazendo a Inteligência Artificial para o Semiárido Pernambucano. Com execução prevista entre maio e outubro de 2026, a iniciativa articula ensino, extensão e pesquisa em um ciclo de capacitação estratégica voltado a estudantes de TI e profissionais da região.
