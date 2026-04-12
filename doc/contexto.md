@@ -1,4 +1,4 @@
-# Contexto do Projeto — DataSertão
+# Contexto do Projeto — DataSertão - Formação em Machine Learning e Fomento à Pesquisa em Ciência de Dados
 
 ---
 
