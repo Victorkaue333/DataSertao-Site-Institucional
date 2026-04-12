@@ -32,7 +32,8 @@ A base teórica do DataSertão sustenta-se na tríade: Linguagem de Programaçã
 
 Consolidar o Campus como polo de referência em Inteligência de Dados no Semiárido, promovendo a autonomia tecnológica da comunidade regional através da formação especializada em Machine Learning. O projeto visa fixar talentos no sertão e instituir uma cultura de pesquisa aplicada que utilize a Ciência de Dados como ferramenta estratégica para a inovação, o desenvolvimento socioeconômico e a resolução de problemas estruturais da realidade sertaneja a longo prazo.
 
-## Metas
+## Metas:
+
 - **Meta 1: Planejamento e Mobilização da Comunidade (Maio/2026)** A estratégia de captação utilizará o "Marketing de Conteúdo Tecnológico". Serão criados cards informativos para redes sociais (Instagram/WhatsApp) explicando o que é Machine Learning e sua aplicação no Sertão. A seleção será por formulário digital e análise de histórico. Reserva de Vagas: Pelo menos 5 vagas destinadas à comunidade externa do campus.
 - **Meta 2: Formação I - Fundamentos e Manipulação de Dados (Junho/2026)** Início das aulas seguindo Aprendizagem Baseada em Problemas (PBL). Foco em Pandas e Numpy, com Live Coding e Desafios Práticos no Google Colab.
 - **Meta 3: Formação II - Modelagem Preditiva Clássica (Julho/2026)** Implementação e teste de algoritmos clássicos de Machine Learning (Regressão Linear e KNN) voltados a problemas de baixa complexidade computacional e alto impacto social.
