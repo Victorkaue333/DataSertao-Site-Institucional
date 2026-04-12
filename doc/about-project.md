@@ -41,8 +41,10 @@ Consolidar o Campus como polo de referência em Inteligência de Dados no Semiá
 - **Meta 5: Divulgação e Socialização dos Resultados (Setembro/2026)** Realização de um Seminário Interno no Campus. Criação do Hub DataSertão (repositório no GitHub).
 - **Meta 6: Institucionalização e Fundação do Núcleo de Pesquisa (Outubro/2026)** O projeto de extensão se torna um grupo de pesquisa fixo.
 
-## Metodologia da Execução do Projeto
+## Metodologia da Execução do Projeto:
+
 O método baseia-se fortemente em "PBL - Problem Based Learning" (Aprendizagem Baseada em Problemas) aplicada à tecnologia, com a execução desmembrada nas etapas listadas nas Metas. A jornada é estruturada da seguinte forma:
+
 1. **Atividades e Seleção:** Uso do Google Forms e avaliação do histórico analítico dos alunos para captação dos 20 perfis mais adequados.
 2. **Ciclo de Aulas Presenciais e Remotas:** Encontros com Exposição Dialógica e "Live Coding" do professor, seguidos de desafios práticos usando o Google Colab para executar Python direto do Navegador sem barreiras de hardware.
 3. **Mentorias Práticas:** Direcionamento das Sprints de prototipagem focado em resoluções de problemas locias como clima, vendas no agronegócio, etc.
