@@ -26,7 +26,7 @@ Este documento contém a estruturação da landing page baseada no projeto ofici
 
 5. **A Equipe:**
    - Cor de Fundo: Black puro (`#0A0A0A`)
-   - Cards apresentando: 
+   - Cards apresentando:
      - 1 Professor (Orientador)
      - 2 Monitores
 
