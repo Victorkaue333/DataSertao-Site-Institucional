@@ -38,7 +38,8 @@ DataSertao-Site-Institucional/
 └── README.md             # Esta documentação da raiz inicial
 ```
 
-## 🌐 Mapeamento e Estudo de Navegação
+## 🌐 Mapeamento e Estudo de Navegação:
+
 O design obedece rigorosamente uma identidade de tons Black / Deep Gray, intercalados e acionados com tipografia elegante e pontuais cores da identidade (Laranja resiliência e Verde natureza/dados).
 
 O site perpassa as seções essenciais do movimento técnico:
