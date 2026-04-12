@@ -1,0 +1,76 @@
+        :root {
+            --color-orange: #E07B1C;
+            --color-green: #1B8B3D;
+            --color-black: #0A0A0A;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--color-black);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Floating Animations */
+        @keyframes float-sertao-left {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-30px) rotate(2deg); }
+        }
+
+        @keyframes float-sertao-right {
+            0%, 100% { transform: translateY(0) rotate(2deg); }
+            50% { transform: translateY(30px) rotate(-2deg); }
+        }
+
+        .animate-float-sertao-left {
+            animation: float-sertao-left 15s ease-in-out infinite;
+        }
+
+        .animate-float-sertao-right {
+            animation: float-sertao-right 18s ease-in-out infinite;
+        }
+
+        /* Noise Texture Overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.03;
+            mix-blend-mode: overlay;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+        }
+
+        /* Parallax Container Effect */
+        .parallax-card-up {
+            transform: translateY(var(--scroll-offset-up, 0px));
+        }
+
+        .parallax-card-down {
+            transform: translateY(var(--scroll-offset-down, 0px));
+        }
+
+        .text-glow-subtle {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        @view-transition {
+        navigation: auto;
+        }
