@@ -43,6 +43,7 @@ DataSertao-Site-Institucional/
 O design obedece rigorosamente uma identidade de tons Black / Deep Gray, intercalados e acionados com tipografia elegante e pontuais cores da identidade (Laranja resiliência e Verde natureza/dados).
 
 O site perpassa as seções essenciais do movimento técnico:
+
 - **Hero:** Impacto de um design imersivo em 3D.
 - **O Movimento:** Resumo da estratégia técnica educacional.
 - **Pilares e Metas:** Diagramação do ensino e a "Linha do tempo" prática entre Maio e Outubro.
