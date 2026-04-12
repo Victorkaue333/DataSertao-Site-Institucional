@@ -111,7 +111,7 @@ O curso será dividido em módulos progressivos.
 
 ---
 
-## 6. Proposta de Valor
+## 6. Proposta de Valor:
 
 O diferencial do DataSertão é:
 
