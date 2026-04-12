@@ -5,8 +5,19 @@
         window.addEventListener('load', () => {
             const tl = gsap.timeline();
             
-            // Fade out preloader
-            tl.to('#preloader', {
+            // Animação da barra de progresso (2.5s)
+            tl.to('#preloader-progress', {
+                width: '100%',
+                duration: 2.5,
+                ease: 'power2.inOut',
+                onUpdate: function() {
+                    const progress = Math.round(this.progress() * 100);
+                    const percentageEl = document.getElementById('preloader-percentage');
+                    if (percentageEl) percentageEl.innerText = progress + '%';
+                }
+            })
+            // Fade out do preloader
+            .to('#preloader', {
                 opacity: 0,
                 duration: 0.8,
                 ease: 'power2.inOut',
