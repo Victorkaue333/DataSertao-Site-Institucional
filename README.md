@@ -1,2 +1,53 @@
-# DataSertao-Site-Instirucional
-Site Institucional do DATASERTÃO feito em HTML,CSS,JS e BOOTSTRAP.
+# DataSertão: Site Institucional
+
+[![DataSertão](https://img.shields.io/badge/Projeto-Extens%C3%A3o%20e%20Pesquisa-1B8B3D)](https://datasertao.example.com)
+[![Stack](https://img.shields.io/badge/Tecnologias-HTML5%20%7C%20TailwindCSS%20%7C%20VanillaJS-E07B1C)]()
+
+Este é o repositório da Landing Page Institucional oficial do projeto **DataSertão**, uma iniciativa que articula ensino, extensão e pesquisa para trazer a Inteligência Artificial e o Machine Learning para o coração do Semiárido Pernambucano (IFSertãoPE).
+
+## 🌵 Sobre o Projeto
+
+O **DataSertão** rompe a barreira de concentração tecnológica nos grandes pólos. O projeto visa capacitar estudantes de TI e profissionais da região através de um curso intensivo de Machine Learning focado no ecossistema Python (Google Colab, Pandas, Numpy, Regressão, KNN). A meta central é fixar talentos no interior para que criem **protótipos preditivos** que resolvam gargalos regionais, consolidando um forte Grupo de Pesquisa formal no sertão.
+
+Você pode conferir o aprofundamento (Justificativa, Fundamentação, Metas) na documentação completa clicando [aqui](doc/about-project.md).
+
+## 🚀 Tecnologias da Landing Page
+
+O desenvolvimento do front-end institucional abandonou templates genéricos ou pesados, optando pro abordagens fluidas e elegantes alinhadas com a estética de Inteligência Artificial moderna:
+
+- **HTML5:** Estruturamento semântico, clean e responsivo.
+- **Tailwind CSS:** Toda a interface foi estilizada usando Tailwind importado via CDN para facilitar configurações ágeis, com destaque para a construção de backgrounds degradês escuros e animações nativas. 
+- **Vanilla JavaScript:** Controla todo o observador de interseção (efeitos `scroll-reveal`), manipulação de links da nav e monitoramento do DOM. Sem dependências pesadas.
+- **Spline 3D:** Modelos em três dimensões interativos embarcados de forma nativa para proporcionar uma página de impacto ("wow factor").
+
+*Nota: As ramificações e designs passados de Bootstrap/jQuery foram aposentados do projeto principal em prol de uma governança e UI inteiramente desenhada com Tailwind.*
+
+## 📂 Estrutura das Pastas
+
+```text
+DataSertao-Site-Institucional/
+├── css/
+│   └── styles.css        # Animações globais e diretrizes auxiliares
+├── doc/
+│   ├── about-project.md  # O "Whitepaper" (Escopo e metas do projeto original)
+│   └── ...               # Planos da arquitetura gerados do design system
+├── js/
+│   └── main.js           # Funções de interação de DOM e animações
+├── index.html            # Estrutura principal da Landing Page
+└── README.md             # Esta documentação da raiz inicial
+```
+
+## 🌐 Mapeamento e Estudo de Navegação
+O design obedece rigorosamente uma identidade de tons Black / Deep Gray, intercalados e acionados com tipografia elegante e pontuais cores da identidade (Laranja resiliência e Verde natureza/dados).
+
+O site perpassa as seções essenciais do movimento técnico:
+- **Hero:** Impacto de um design imersivo em 3D.
+- **O Movimento:** Resumo da estratégia técnica educacional.
+- **Pilares e Metas:** Diagramação do ensino e a "Linha do tempo" prática entre Maio e Outubro.
+- **Saídas e Liderança:** Os produtos (Outputs) gerados, hub do GitHub listado, e os Orientadores e Monitores expostos.
+
+---
+
+<p align="center">
+  Coded by <b>IFSertãoPE</b> • Transformando dados em Justiça Tecnológica.
+</p>
