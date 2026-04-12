@@ -50,7 +50,7 @@
                     scrollTrigger: {
                         trigger: el,
                         start: "top 85%", // Anima quando o topo do elemento chega a 85% da tela
-                        toggleActions: "play none none reverse" // Anima ao descer e reverte ao subir (opcional, pode ser 'play none none none' para apenas uma vez)
+                        toggleActions: "play none none none" // Anima apenas uma vez e se mantém fixo
                     }
                 }
             );
@@ -111,8 +111,8 @@
         const heroWrapper = document.getElementById('hero-content-wrapper');
         if (heroWrapper) {
             gsap.to(heroWrapper, {
-                y: 150,
-                opacity: 0,
+                y: 100, // Move levemente para manter um parallax sutil, apenas visualmente agradável
+                // opacity: 0 removido para garantir que não desapareçam conforme o usuário dá scroll
                 ease: "none",
                 scrollTrigger: {
                     trigger: "section", // primeira seção
