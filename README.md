@@ -1,11 +1,11 @@
-# DataSertão: Site Institucional
+# DataSertão: Site Institucional:
 
 [![DataSertão](https://img.shields.io/badge/Projeto-Extens%C3%A3o%20e%20Pesquisa-1B8B3D)](https://datasertao.example.com)
 [![Stack](https://img.shields.io/badge/Tecnologias-HTML5%20%7C%20TailwindCSS%20%7C%20VanillaJS-E07B1C)]()
 
 Esse projeto consiste na criação da Landing Page Institucional oficial do projeto **DataSertão**, uma iniciativa que articula ensino, extensão e pesquisa para trazer a Inteligência Artificial e o Machine Learning para o coração do Semiárido Pernambucano, precisamente em Floresta-PE. O site serve como um hub de comunicação, apresentando a missão, os pilares, as metas e a equipe por trás do projeto, além de direcionar visitantes para os repositórios de código e materiais educacionais.
 
-## 🌵 Sobre o Projeto
+## 🌵 Sobre o Projeto:
 
 O **DataSertão** rompe a barreira de concentração tecnológica nos grandes pólos. O projeto visa capacitar estudantes de TI e profissionais da região através de um curso intensivo de Machine Learning focado no ecossistema Python (Google Colab, Pandas, Numpy, Regressão, KNN). A meta central é fixar talentos no interior para que criem **protótipos preditivos** que resolvam gargalos regionais, consolidando um forte Grupo de Pesquisa formal no sertão.
 
