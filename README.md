@@ -9,7 +9,6 @@ Esse projeto consiste na criação da Landing Page Institucional oficial do proj
 
 O **DataSertão** rompe a barreira de concentração tecnológica nos grandes pólos. O projeto visa capacitar estudantes de TI e profissionais da região através de um curso intensivo de Machine Learning focado no ecossistema Python (Google Colab, Pandas, Numpy, Regressão, KNN). A meta central é fixar talentos no interior para que criem **protótipos preditivos** que resolvam gargalos regionais, consolidando um forte Grupo de Pesquisa formal no sertão.
 
-Você pode conferir o aprofundamento (Justificativa, Fundamentação, Metas) na documentação completa clicando [aqui](doc/about-project.md).
 
 ## 🚀 Tecnologias da Landing Page
 
