@@ -16,7 +16,7 @@
             })
             // Typewriter no hero section
             .to("#typewriter-text", {
-                text: "IA vinda do coração do sertão.",
+                text: "IA vinda do coração do <span class='text-[#E07B1C] font-normal'>sertão</span>.",
                 duration: 2.5,
                 ease: "none",
             }, "-=0.2"); // Começa um pouco antes de terminar o fadeout
