@@ -52,7 +52,8 @@ O método baseia-se fortemente em "PBL - Problem Based Learning" (Aprendizagem B
 5. **Legado:** Evolução dos estudantes do curso guiado para alunos pesquisadores que formarão projetos de iniciação científica (PIBIC/PIBITI) futuramente.
 
 ## Resultados Esperados e Disseminação
-### Resultados Esperados
+### Resultados Esperados:
+
 - **Capacitação Técnica:** Certificação de, no mínimo, 15 alunos (ou 75% dos inscritos) com domínio em lógica de dados e manipulação em Python.
 - **Prototipagem Regional:** Desenvolvimento de ao menos 02 (dois) protótipos funcionais abordando problemas reais identificados focados no Semiárido.
 - **Portfólio Digital:** Consolidação de repositórios no GitHub, profissionalizando o currículo dos alunos.
