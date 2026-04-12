@@ -2,7 +2,7 @@
 
 Este documento contém a estruturação da landing page baseada no projeto oficial, com as adições solicitadas de variação de cores, local do curso, equipe e rodapé profissional.
 
-## Estrutura da Página
+## Estrutura da Página:
 
 1. **Hero Section (A Primeira Impressão)**
    - Cor de Fundo: Black puro (`#0A0A0A`)
