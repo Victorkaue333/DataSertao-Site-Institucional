@@ -56,7 +56,6 @@ O site perpassa as seções essenciais do movimento técnico:
 - **Área de Recursos:** Biblioteca de materiais educacionais, tutoriais e links úteis para a comunidade.
 - **Integração com Redes Sociais:** Links para perfis oficiais do projeto e compartilhamento de conteúdo.
 
-
 <p align="center">
   Create by <b>Victor Kauê</b> and <b>Giselle Novaes</b> • Transformando dados em Justiça Tecnológica.
 </p>
