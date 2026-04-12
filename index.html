@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataSertão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-orange: #E07B1C;
+            --color-green: #1B8B3D;
+            --color-black: #0A0A0A;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--color-black);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Reveal Animation Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Floating Animations */
+        @keyframes float-sertao-left {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-30px) rotate(2deg); }
+        }
+
+        @keyframes float-sertao-right {
+            0%, 100% { transform: translateY(0) rotate(2deg); }
+            50% { transform: translateY(30px) rotate(-2deg); }
+        }
+
+        .animate-float-sertao-left {
+            animation: float-sertao-left 15s ease-in-out infinite;
+        }
+
+        .animate-float-sertao-right {
+            animation: float-sertao-right 18s ease-in-out infinite;
+        }
+
+        /* Noise Texture Overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.03;
+            mix-blend-mode: overlay;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+        }
+
+        /* Parallax Container Effect */
+        .parallax-card-up {
+            transform: translateY(var(--scroll-offset-up, 0px));
+        }
+
+        .parallax-card-down {
+            transform: translateY(var(--scroll-offset-down, 0px));
+        }
+
+        .text-glow-subtle {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        @view-transition {
+        navigation: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen bg-[#0A0A0A] selection:bg-[#E07B1C] selection:text-black relative">
+        <!-- Ambient Background Glows -->
+        <div class="fixed inset-0 pointer-events-none z-0">
+            <div class="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] bg-[#E07B1C]/[0.04] rounded-full blur-[150px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-[#1B8B3D]/[0.04] rounded-full blur-[150px]"></div>
+            <div class="absolute top-[40%] left-[50%] w-[30vw] h-[30vw] bg-[#E07B1C]/[0.02] rounded-full blur-[120px]"></div>
+        </div>
+        <!-- Global Noise Overlay -->
+        <div class="noise-overlay"></div>
+
+        <!-- Navigation -->
+        <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] py-8">
+            <div id="nav-inner" class="max-w-7xl mx-auto px-8 flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                <a href="#" id="nav-logo-link" class="text-2xl font-bold tracking-tighter font-serif flex items-center gap-2">
+                    DataSertão<span class="text-[#E07B1C]">.</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-12">
+                    <a href="#frontier" id="nav-link-frontier" class="text-xs uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Fronteira</a>
+                    <a href="#paths" id="nav-link-paths" class="text-xs uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Caminhos</a>
+                    <a href="#legacy" id="nav-link-legacy" class="text-xs uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Legado</a>
+                </div>
+
+                <a href="#initiate" id="nav-cta-link" class="inline-flex items-center justify-center px-8 py-3 rounded-full text-xs font-semibold uppercase tracking-widest bg-white text-black hover:scale-105 transition-all duration-300">
+                    Entrar na Vanguarda
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20 bg-[#0A0A0A]">
+            <div class="max-w-7xl mx-auto px-8 w-full relative z-20">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left: Hero Content -->
+                    <div id="hero-content-wrapper" class="lg:col-span-6 flex flex-col items-start text-left transition-transform duration-700 ease-out">
+                        <div class="reveal mb-2">
+                            <span class="text-[10px] uppercase tracking-[0.5em] text-[#E07B1C]/80 font-semibold">Instituto Federal Neural Labs</span>
+                        </div>
+                        
+                        <div class="reveal" style="transition-delay: 200ms;">
+                            <h1 class="text-6xl md:text-8xl lg:text-[7.5rem] font-medium leading-[1] tracking-tighter mb-8 text-white font-serif italic text-glow-subtle">
+                                DataSertão<span class="not-italic text-white/90">.</span><br />
+                                <span class="text-white/80 font-light">Intelligence Frontier.</span>
+                            </h1>
+                        </div>
+                        
+                        <div class="reveal" style="transition-delay: 400ms;">
+                            <p class="text-lg md:text-xl text-white/40 max-w-xl mb-16 font-light tracking-wide leading-relaxed">
+                                Onde a resiliência do mandacaru encontra a precisão algorítmica. Um hub de IA forjado no coração do sertão para desbravar os dados globais.
+                            </p>
+                        </div>
+
+                        <div class="reveal" style="transition-delay: 600ms;">
+                            <a href="#paths" id="hero-enter-btn" class="group relative inline-flex items-center gap-4 border border-white/20 bg-white/5 backdrop-blur-sm px-10 py-5 rounded-full text-xs font-bold uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all duration-500">
+                                Desbrave a Fronteira
+                                <iconify-icon icon="lucide:arrow-right" class="text-lg transition-transform group-hover:translate-x-1"></iconify-icon>
+                            </a>
+                        </div>
+
+                        <div class="reveal mt-20" style="transition-delay: 800ms;">
+                             <div class="flex items-center gap-8 text-[10px] text-white/20 uppercase tracking-[0.4em] font-medium">
+                               <span id="current-time">12:00 PM</span>
+                               <span class="w-px h-4 bg-white/10"></span>
+                               <span>SERTÃO, BRASIL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Floating Elements Wrapper -->
+                    <div class="lg:col-span-6 relative h-[600px] hidden lg:block">
+                        <!-- Surrealist Floating Elements -->
+                        <div class="absolute right-[10%] top-0 w-full max-w-[500px] pointer-events-none opacity-40 mix-blend-screen animate-float-sertao-right">
+                             <iconify-icon icon="ph:sun-duotone" class="text-[35vw] text-[#E07B1C] rotate-12"></iconify-icon>
+                        </div>
+                        <div class="absolute left-[0%] bottom-[0%] w-full max-w-[600px] pointer-events-none opacity-35 mix-blend-screen animate-float-sertao-left">
+                             <iconify-icon icon="mdi:cactus" class="text-[40vw] text-[#1B8B3D] -rotate-6"></iconify-icon>
+                        </div>
+                        <!-- Atmosphere Glow -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] h-[45vw] bg-gradient-radial from-[#E07B1C]/20 to-transparent blur-[150px] pointer-events-none"></div>
+                        <div class="absolute top-[30%] left-[20%] w-[25vw] h-[25vw] bg-gradient-radial from-[#1B8B3D]/10 to-transparent blur-[100px] pointer-events-none"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section id="frontier" class="py-40 relative">
+            <div class="max-w-7xl mx-auto px-8">
+                <div class="grid lg:grid-cols-12 gap-24 items-start">
+                    <!-- Left side: Vertical logo grid & Visual element -->
+                    <div class="lg:col-span-5 reveal order-2 lg:order-1">
+                        <div class="space-y-12">
+                            <div class="relative group">
+                                <div class="aspect-square rounded-[3rem] overflow-hidden border border-white/5 grayscale hover:grayscale-0 transition-all duration-1000">
+                                    <img src="https://images.unsplash.com/photo-1542332213-31f87348057f?auto=format&fit=crop&q=80&w=1000" alt="Sertão Landscape" class="w-full h-full object-cover opacity-40">
+                                </div>
+                                <!-- Floating Icon -->
+                                <div class="absolute -top-8 -left-8 w-32 h-32 bg-[#1B8B3D] rounded-full flex items-center justify-center text-black -rotate-12 group-hover:rotate-0 transition-transform duration-700 shadow-2xl">
+                                    <iconify-icon icon="tabler:augmented-reality" class="text-5xl"></iconify-icon>
+                                </div>
+                            </div>
+
+                            <!-- Minimal Logo Grid inspired by Superdesign -->
+                            <div class="grid grid-cols-2 gap-8 pt-8 opacity-20 grayscale hover:opacity-100 transition-opacity duration-700">
+                                <div class="text-xs font-bold uppercase tracking-[0.5em]">IF SERTÃO</div>
+                                <div class="text-xs font-bold uppercase tracking-[0.5em]">NEURAL LABS</div>
+                                <div class="text-xs font-bold uppercase tracking-[0.5em]">CERN PROX</div>
+                                <div class="text-xs font-bold uppercase tracking-[0.5em]">AI HUB</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right side: Mission Text -->
+                    <div class="lg:col-span-7 reveal order-1 lg:order-2">
+                        <h2 class="text-4xl md:text-[5rem] leading-[1] text-white/90 mb-12 font-serif">
+                            Desenhamos o espaço onde os dados <span class="italic">florescem na escassez.</span>
+                        </h2>
+                        <p class="text-xl md:text-2xl text-white/40 leading-relaxed font-light mb-12 max-w-2xl">
+                            No sertão, a resistência é nossa arquitetura. Transformamos o desafio da falta em abundância de inteligência. Elegância é recusar o óbvio e encontrar o oásis no deserto de dados.
+                        </p>
+                        <div class="flex items-center gap-6">
+                            <div class="w-12 h-px bg-white/20"></div>
+                            <span class="text-xs uppercase tracking-[0.3em] text-[#E07B1C]">Pioneirismo Regional</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Paths Section (Cards) -->
+        <section id="paths" class="py-40 relative overflow-hidden">
+            <div class="container mx-auto px-8 relative z-10">
+                <div class="reveal mb-32 text-center md:text-left">
+                    <h2 class="text-5xl md:text-[7rem] font-serif italic text-white/90 leading-none">
+                        Caminhos da <br />
+                        <span class="not-italic font-light">Evolução Neural</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 - Orange (Resilience) -->
+                    <div class="parallax-card-down">
+                        <div class="reveal bg-[#E07B1C] rounded-[3rem] p-10 aspect-[4/5] flex flex-col justify-between shadow-2xl hover:shadow-[0_40px_80px_rgba(224,123,28,0.2)] transition-all duration-700 group cursor-pointer">
+                            <div class="flex justify-between items-start">
+                                <div class="w-14 h-14 rounded-full bg-black/10 flex items-center justify-center group-hover:rotate-12 transition-transform duration-500">
+                                    <iconify-icon icon="tabler:brain" class="text-black text-3xl"></iconify-icon>
+                                </div>
+                                <span class="text-black font-bold text-xs border border-black/20 px-4 py-1.5 rounded-full uppercase tracking-widest">01</span>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <h3 class="text-4xl md:text-5xl text-black font-serif leading-[1.1] italic">
+                                    Deep <br />Learning
+                                </h3>
+                                <p class="text-black/60 text-base leading-relaxed font-medium">
+                                    A resiliência do mandacaru em forma de código. Modelos profundos que prosperam em qualquer ecossistema.
+                                </p>
+                            </div>
+                            
+                            <div class="w-full h-px bg-black/10"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 - Green (Patterns) -->
+                    <div class="parallax-card-up">
+                        <div class="reveal bg-[#1B8B3D] rounded-[3rem] p-10 aspect-[4/5] flex flex-col justify-between shadow-2xl hover:shadow-[0_40px_80px_rgba(27,139,61,0.2)] transition-all duration-700 group cursor-pointer" style="transition-delay: 200ms;">
+                            <div class="flex justify-between items-start">
+                                <div class="w-14 h-14 rounded-full bg-black/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                                    <iconify-icon icon="tabler:database-search" class="text-black text-3xl"></iconify-icon>
+                                </div>
+                                <span class="text-black font-bold text-xs border border-black/20 px-4 py-1.5 rounded-full uppercase tracking-widest">02</span>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <h3 class="text-4xl md:text-5xl text-black font-serif leading-[1.1] italic">
+                                    Big Data <br />Analytics
+                                </h3>
+                                <p class="text-black/60 text-base leading-relaxed font-medium">
+                                    Extrair padrões na seca. Deciframos o caos informativo com a clareza de quem lê os sinais da terra.
+                                </p>
+                            </div>
+                            
+                            <div class="w-full h-px bg-black/10"></div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 - Dark (Innovation) -->
+                    <div class="parallax-card-down">
+                        <div class="reveal bg-[#111111] border border-white/10 rounded-[3rem] p-10 aspect-[4/5] flex flex-col justify-between shadow-2xl hover:border-[#E07B1C]/40 transition-all duration-700 group cursor-pointer" style="transition-delay: 300ms;">
+                            <div class="flex justify-between items-start">
+                                <div class="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center group-hover:rotate-45 transition-transform duration-500">
+                                    <iconify-icon icon="tabler:prompt" class="text-white text-3xl"></iconify-icon>
+                                </div>
+                                <span class="text-white/40 font-bold text-xs border border-white/10 px-4 py-1.5 rounded-full uppercase tracking-widest">03</span>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <h3 class="text-4xl md:text-5xl text-white font-serif leading-[1.1] italic">
+                                    Generative <br />AI
+                                </h3>
+                                <p class="text-white/30 text-base leading-relaxed">
+                                    A floração do amanhã. Criando novas realidades através de redes neurais generativas de última geração.
+                                </p>
+                            </div>
+                            
+                            <div class="w-full h-px bg-white/5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background Pattern -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] opacity-[0.03] pointer-events-none" 
+                 style="background-image: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 60px 60px;">
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section id="initiate" class="py-40 relative">
+            <div class="max-w-4xl mx-auto px-8 text-center">
+                <div class="reveal">
+                    <h2 class="text-5xl md:text-8xl font-serif italic mb-12">
+                        Torne-se o <br /><span class="not-italic font-light">Legado.</span>
+                    </h2>
+                    <p class="text-xl text-white/40 mb-16 max-w-xl mx-auto font-light leading-relaxed">
+                        As vagas são para aqueles que ousam florescer onde outros veem apenas silêncio. A vanguarda tecnológica do sertão espera por você.
+                    </p>
+                    <a href="#" id="final-sync-link" class="inline-flex items-center gap-6 text-xl font-serif italic text-white group">
+                        <span class="relative">
+                            Inscreva-se na próxima turma
+                            <span class="absolute bottom-0 left-0 w-full h-px bg-[#E07B1C] scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500"></span>
+                        </span>
+                        <iconify-icon icon="lucide:move-right" class="text-2xl text-[#E07B1C] transition-transform group-hover:translate-x-3"></iconify-icon>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="pt-40 pb-20 border-t border-white/5 bg-[#0A0A0A] relative overflow-hidden text-center">
+            <!-- Floating Surrealist Elements in Footer -->
+            <div class="absolute left-1/2 -translate-x-1/2 bottom-0 w-[60vw] opacity-[0.08] pointer-events-none animate-float-sertao-left">
+                 <iconify-icon icon="mdi:cactus" class="text-[40vw] text-[#E07B1C]"></iconify-icon>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-8 relative z-10 flex flex-col items-center">
+                <div class="w-full mb-16">
+                    <h2 class="text-[12vw] leading-[0.8] tracking-tighter text-white/5 font-bold select-none pointer-events-none uppercase font-serif">
+                        DATASERTÃO.
+                    </h2>
+                </div>
+                
+                <div class="flex flex-col gap-10">
+                    <div class="flex items-center justify-center gap-12 text-xs uppercase tracking-[0.4em] text-white/40 font-semibold">
+                        <a href="#" id="footer-insta" class="hover:text-white transition-colors">Instagram</a>
+                        <a href="#" id="footer-li" class="hover:text-white transition-colors">LinkedIn</a>
+                        <a href="#" id="footer-gh" class="hover:text-white transition-colors">GitHub</a>
+                    </div>
+                    
+                    <div class="space-y-4 text-xs uppercase tracking-[0.2em] text-white/20">
+                        <p>Sertão, Brasil.</p>
+                        <p>© 2024 DataSertão Neural Labs. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 1. Reveal Elements on Scroll using Intersection Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 2. Navbar Scroll Effect — Pill Style
+        const nav = document.getElementById('main-nav');
+        const navInner = document.getElementById('nav-inner');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('py-3');
+                nav.classList.remove('py-8');
+                navInner.classList.add('bg-white/10', 'backdrop-blur-xl', 'border', 'border-white/10', 'rounded-full', 'px-8', 'py-3', 'shadow-lg', 'shadow-black/30');
+                navInner.classList.remove('px-8');
+                navInner.style.maxWidth = '900px';
+            } else {
+                nav.classList.remove('py-3');
+                nav.classList.add('py-8');
+                navInner.classList.remove('bg-white/10', 'backdrop-blur-xl', 'border', 'border-white/10', 'rounded-full', 'py-3', 'shadow-lg', 'shadow-black/30');
+                navInner.classList.add('px-8');
+                navInner.style.maxWidth = '80rem';
+            }
+        });
+
+        // 3. Simple Parallax Logic for Cards
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.parallax-card-up').forEach(el => {
+                el.style.setProperty('--scroll-offset-up', `${scrolled * -0.06}px`);
+            });
+            document.querySelectorAll('.parallax-card-down').forEach(el => {
+                el.style.setProperty('--scroll-offset-down', `${scrolled * 0.06}px`);
+            });
+
+            // Hero Content Parallax Fade
+            const heroWrapper = document.getElementById('hero-content-wrapper');
+            if (heroWrapper && scrolled < 1000) {
+                heroWrapper.style.transform = `translateY(${scrolled * 0.2}px)`;
+                heroWrapper.style.opacity = Math.max(0, 1 - scrolled / 800);
+            }
+        });
+
+        // 4. Update Time Clock
+        function updateTime() {
+            const clockEl = document.getElementById('current-time');
+            if (!clockEl) return;
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            clockEl.textContent = `${hours}:${minutes} ${ampm}`;
+        }
+        setInterval(updateTime, 60000);
+        updateTime();
+    </script>
+</body>
+</html>
