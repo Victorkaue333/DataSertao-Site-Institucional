@@ -51,6 +51,8 @@ O site perpassa as seções essenciais do movimento técnico:
 
 ## Ideias de futuras implementações:
 
+Aqui estão algumas sugestões de seções adicionais que poderiam ser implementadas para enriquecer ainda mais a Landing Page do DataSertão:
+
 - **Blog de Atualizações:** Seção dedicada a notícias, eventos e conquistas do projeto.
 - **Depoimentos:** Espaço para relatos de alunos e parceiros sobre a experiência com o DataSertão.
 - **Área de Recursos:** Biblioteca de materiais educacionais, tutoriais e links úteis para a comunidade.
