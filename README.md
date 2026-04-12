@@ -53,7 +53,7 @@ O site perpassa as seções essenciais do movimento técnico:
 
 - **Blog de Atualizações:** Seção dedicada a notícias, eventos e conquistas do projeto.
 - **Depoimentos:** Espaço para relatos de alunos e parceiros sobre a experiência com o DataSertão.
-- **Área de Recursos:** Biblioteca de materiais educacionais, tutoriais
+- **Área de Recursos:** Biblioteca de materiais educacionais, tutoriais e links úteis para a comunidade.
 
 <p align="center">
   Create by <b>Victor Kauê</b> and <b>Giselle Novaes</b> • Transformando dados em Justiça Tecnológica.
