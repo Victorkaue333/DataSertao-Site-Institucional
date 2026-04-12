@@ -3,7 +3,7 @@
 [![DataSertão](https://img.shields.io/badge/Projeto-Extens%C3%A3o%20e%20Pesquisa-1B8B3D)](https://datasertao.example.com)
 [![Stack](https://img.shields.io/badge/Tecnologias-HTML5%20%7C%20TailwindCSS%20%7C%20VanillaJS-E07B1C)]()
 
-Este é o repositório da Landing Page Institucional oficial do projeto **DataSertão**, uma iniciativa que articula ensino, extensão e pesquisa para trazer a Inteligência Artificial e o Machine Learning para o coração do Semiárido Pernambucano (IFSertãoPE).
+Esse projeto consiste na criação da Landing Page Institucional oficial do projeto **DataSertão**, uma iniciativa que articula ensino, extensão e pesquisa para trazer a Inteligência Artificial e o Machine Learning para o coração do Semiárido Pernambucano (IFSertãoPE).
 
 ## 🌵 Sobre o Projeto
 
