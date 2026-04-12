@@ -64,3 +64,18 @@
         }
         setInterval(updateTime, 60000);
         updateTime();
+
+        // 5. Remove Spline Watermark (Fallback / Shadow DOM Override)
+        let splineLogoCheckCount = 0;
+        const splineLogoInterval = setInterval(() => {
+            const viewer = document.querySelector('spline-viewer');
+            if (viewer && viewer.shadowRoot) {
+                const logo = viewer.shadowRoot.querySelector('#logo');
+                if (logo) {
+                    logo.style.display = 'none';
+                    logo.remove();
+                    clearInterval(splineLogoInterval);
+                }
+            }
+            if (splineLogoCheckCount++ > 15) clearInterval(splineLogoInterval);
+        }, 500);

@@ -82,12 +82,9 @@
 
                     <!-- Right: Floating Elements Wrapper -->
                     <div class="lg:col-span-6 relative h-[600px] hidden lg:block">
-                        <!-- Surrealist Floating Elements -->
-                        <div class="absolute right-[10%] top-0 w-full max-w-[500px] pointer-events-none opacity-40 mix-blend-screen animate-float-sertao-right">
-                             <iconify-icon icon="ph:sun-duotone" class="text-[35vw] text-[#E07B1C] rotate-12"></iconify-icon>
-                        </div>
-                        <div class="absolute left-[0%] bottom-[0%] w-full max-w-[600px] pointer-events-none opacity-35 mix-blend-screen animate-float-sertao-left">
-                             <iconify-icon icon="mdi:cactus" class="text-[40vw] text-[#1B8B3D] -rotate-6"></iconify-icon>
+                        <!-- Spline Interactive 3D Robot -->
+                        <div class="absolute inset-0 z-20 w-full h-full flex items-center justify-center">
+                            <spline-viewer url="https://prod.spline.design/FXrwSPA966n8WjUU/scene.splinecode" style="width: 100%; height: 100%;"></spline-viewer>
                         </div>
                         <!-- Atmosphere Glow -->
                         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] h-[45vw] bg-gradient-radial from-[#E07B1C]/20 to-transparent blur-[150px] pointer-events-none"></div>
@@ -281,6 +278,7 @@
     </div>
 
     <!-- Scripts -->
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.81/build/spline-viewer.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
