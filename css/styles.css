@@ -75,7 +75,7 @@
             navigation: auto;
         }
 
-        /* Remove Spline Watermark using physical clip to bypass shadow DOM protection */
+        /* Remove Spline Watermark using physical  */
         spline-viewer {
             overflow: hidden !important;
             clip-path: inset(0px 0px 70px 0px) !important;
