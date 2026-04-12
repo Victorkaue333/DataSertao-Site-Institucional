@@ -77,33 +77,33 @@ A identidade visual do DataSertão mistura elementos de tecnologia com elementos
 
 O curso será dividido em módulos progressivos.
 
-### Módulo 1 — Fundamentos
+### Módulo 1 — Fundamentos:
 
 - Introdução à Ciência de Dados
 - Lógica de programação
 - Introdução ao Python
 
-### Módulo 2 — Manipulação de Dados
+### Módulo 2 — Manipulação de Dados:
 
 - Pandas
 - Numpy
 - Limpeza de dados
 - Transformação de dados
 
-### Módulo 3 — Análise de Dados
+### Módulo 3 — Análise de Dados:
 
 - Estatística básica
 - Análise exploratória
 - Visualização com gráficos
 
-### Módulo 4 — Machine Learning
+### Módulo 4 — Machine Learning:
 
 - Aprendizado supervisionado
 - Regressão
 - Classificação
 - Avaliação de modelos
 
-### Módulo 5 — Projetos Reais
+### Módulo 5 — Projetos Reais:
 
 - Projetos práticos
 - Problemas do mundo real
