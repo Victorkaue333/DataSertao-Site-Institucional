@@ -60,13 +60,15 @@ O método baseia-se fortemente em "PBL - Problem Based Learning" (Aprendizagem B
 - **Portfólio Digital:** Consolidação de repositórios no GitHub, profissionalizando o currículo dos alunos.
 - **Institucionalização da Pesquisa:** Formalização do núcleo inicial do Grupo de Pesquisa em Ciência de Dados em linhas específicas.
 
-### Disseminação dos Resultados
+### - Disseminação dos Resultados
+
 - **Hub DataSertão (GitHub):** Um repositório centralizado concentrando os materiais didáticos e códigos abertos.
 - **Relatório Técnico de Extensão:** Documento consolidado e transparente finalizado ao término do ciclo.
 - **Vídeos de Demonstração (Screencasts):** Vídeos com pitch e demonstrações visuais dos produtos finais de ML.
 - **Seminário Interno de Encerramento:** Apresentação técnica para a comunidade acadêmica visando convocar alunos para pesquisa.
 
-## Referências Bibliográficas
+## - Referências Bibliográficas
+
 - GÉRON, Aurélien. *Mãos à Obra: Aprendizado de Máquina com Scikit-Learn, Keras & TensorFlow*. 2. ed. Rio de Janeiro: Alta Books, 2021. 
 - GRUS, Joel. *Data Science do Zero: Primeiras Regras com Python*. 2. ed. Rio de Janeiro: Alta Books, 2021.
 - McKINNEY, Wes. *Python para Análise de Dados: Tratamento de Dados com Pandas, NumPy e Jupyter*. São Paulo: Novatec, 2018. 
