@@ -69,7 +69,7 @@
                     nav.classList.remove('py-8');
                     navInner.classList.add('bg-white/10', 'backdrop-blur-xl', 'border', 'border-white/10', 'rounded-full', 'py-3', 'shadow-lg', 'shadow-black/30', 'px-10', 'md:px-16');
                     navInner.classList.remove('px-6', 'md:px-12');
-                    navInner.style.maxWidth = '950px';
+                    navInner.style.maxWidth = '1150px';
                 } else if (window.scrollY <= 50) {
                     nav.classList.remove('py-3');
                     nav.classList.add('py-8');
