@@ -21,7 +21,9 @@ O desenvolvimento do front-end institucional abandonou templates genéricos ou p
 
 
 
-## 📂 Estrutura das Pastas
+## 📂 Estrutura das Pastas:
+
+O projeto é organizado de forma modular para facilitar a manutenção e escalabilidade, com uma clara separação entre estilos, scripts e documentação:
 
 ```text
 DataSertao-Site-Institucional/
