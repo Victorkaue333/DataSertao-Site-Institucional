@@ -19,7 +19,7 @@ O desenvolvimento do front-end institucional abandonou templates genéricos ou p
 - **Vanilla JavaScript:** Controla todo o observador de interseção (efeitos `scroll-reveal`), manipulação de links da nav e monitoramento do DOM. Sem dependências pesadas.
 - **Spline 3D:** Modelos em três dimensões interativos embarcados de forma nativa para proporcionar uma página de impacto ("wow factor").
 
-*Nota: As ramificações e designs passados de Bootstrap/jQuery foram aposentados do projeto principal em prol de uma governança e UI inteiramente desenhada com Tailwind.*
+
 
 ## 📂 Estrutura das Pastas
 
