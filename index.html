@@ -317,8 +317,10 @@
                 <div class="flex flex-col md:flex-row justify-center gap-8 lg:gap-16 items-center tilt-container">
                     <!-- Professor -->
                     <div class="tilt-card reveal w-full max-w-sm bg-[#0C120E] border border-[#1B8B3D]/20 rounded-[3rem] p-10 text-center hover:-translate-y-2 transition-transform duration-500 shadow-2xl relative shadow-[#1B8B3D]/5">
-                        <div class="w-32 h-32 mx-auto rounded-full bg-black mb-6 flex items-center justify-center border-4 border-[#1B8B3D]/30 overflow-hidden relative">
-                            <iconify-icon icon="lucide:user" class="text-4xl text-white/30"></iconify-icon>
+                        <div class="w-32 h-32 mx-auto rounded-full bg-black mb-6 flex items-center justify-center border-4 border-[#1B8B3D]/30 overflow-hidden relative group">
+                            <!-- Placeholder para importar a foto: insira o caminho correto no atributo src -->
+                            <img src="img/foto-professor.jpg" alt="Professor" class="w-full h-full object-cover absolute inset-0 z-10 transition-transform duration-500 group-hover:scale-110" onerror="this.style.opacity='0'">
+                            <iconify-icon icon="lucide:user" class="text-4xl text-white/30 absolute z-0"></iconify-icon>
                         </div>
                         <h4 class="text-3xl font-serif text-white mb-2">Professor João</h4>
                         <span class="text-[#1B8B3D] text-[10px] font-bold uppercase tracking-[0.3em] block mb-6">Orientador do Projeto</span>
@@ -328,8 +330,10 @@
                     <div class="flex flex-col sm:flex-row gap-8">
                         <!-- Monitor 1 -->
                         <div class="tilt-card reveal bg-[#111111] border border-white/5 rounded-3xl p-8 text-center hover:-translate-y-2 transition-transform duration-500 w-full sm:w-64" style="transition-delay: 100ms;">
-                            <div class="w-20 h-20 mx-auto rounded-full bg-white/5 mb-4 flex items-center justify-center border border-white/10">
-                                <iconify-icon icon="lucide:user" class="text-2xl text-white/30"></iconify-icon>
+                            <div class="w-20 h-20 mx-auto rounded-full bg-white/5 mb-4 flex items-center justify-center border border-white/10 overflow-hidden relative group">
+                                <!-- Placeholder para importar a foto: insira o caminho correto no atributo src -->
+                                <img src="img/foto-giselle.jpg" alt="Monitora" class="w-full h-full object-cover absolute inset-0 z-10 transition-transform duration-500 group-hover:scale-110" onerror="this.style.opacity='0'">
+                                <iconify-icon icon="lucide:user" class="text-2xl text-white/30 absolute z-0"></iconify-icon>
                             </div>
                             <h4 class="text-xl font-serif text-white mb-1">Giselle Souza</h4>
                             <span class="text-white/30 text-[10px] font-bold uppercase tracking-widest block mb-4">Apoio Tecnológico</span>
@@ -337,8 +341,10 @@
                         </div>
                         <!-- Monitor 2 -->
                         <div class="tilt-card reveal bg-[#111111] border border-white/5 rounded-3xl p-8 text-center hover:-translate-y-2 transition-transform duration-500 w-full sm:w-64" style="transition-delay: 200ms;">
-                            <div class="w-20 h-20 mx-auto rounded-full bg-white/5 mb-4 flex items-center justify-center border border-white/10">
-                                <iconify-icon icon="lucide:user" class="text-2xl text-white/30"></iconify-icon>
+                            <div class="w-20 h-20 mx-auto rounded-full bg-white/5 mb-4 flex items-center justify-center border border-white/10 overflow-hidden relative group">
+                                <!-- Placeholder para importar a foto: insira o caminho correto no atributo src -->
+                                <img src="img/foto-victor.jpg" alt="Monitor" class="w-full h-full object-cover absolute inset-0 z-10 transition-transform duration-500 group-hover:scale-110" onerror="this.style.opacity='0'">
+                                <iconify-icon icon="lucide:user" class="text-2xl text-white/30 absolute z-0"></iconify-icon>
                             </div>
                             <h4 class="text-xl font-serif text-white mb-1">Victor Kauê</h4>
                             <span class="text-white/30 text-[10px] font-bold uppercase tracking-widest block mb-4">Apoio Tecnológico</span>
@@ -387,8 +393,42 @@
             </div>
         </section>
 
-        <!-- 7. Call to Action -->
-        <section id="initiate" class="py-40 relative bg-[#030303] overflow-hidden border-t border-[#E07B1C]/10">
+        <!-- 7. Apoio e Parceiros -->
+        <section id="apoio" class="py-24 bg-[#0A0A0A] relative z-10">
+            <div class="max-w-7xl mx-auto px-8 relative">
+                <div class="reveal text-center mb-16">
+                    <h2 class="text-xs uppercase tracking-[0.4em] text-[#E07B1C] mb-4">Apoio Institucional</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif text-white/90">
+                        Nossos <span class="italic font-light">Parceiros</span>
+                    </h3>
+                </div>
+
+                <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-80 hover:opacity-100 transition-opacity duration-500">
+                    <!-- Placeholder Logo Instituto Federal -->
+                    <div class="reveal flex flex-col items-center gap-4 group">
+                        <div class="w-32 h-32 bg-[#111111] border border-white/5 rounded-[2rem] flex items-center justify-center p-6 relative overflow-hidden transition-transform duration-300 hover:-translate-y-2">
+                            <!-- Importe a logo do Instituto aqui (no atributo src) -->
+                            <img src="img/logo-if.png" alt="Instituto Federal" class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300 absolute inset-0 p-6 z-10" onerror="this.style.opacity='0'">
+                            <iconify-icon icon="lucide:building-2" class="text-5xl text-white/10 absolute z-0"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 font-bold group-hover:text-white transition-colors">Instituto Federal</span>
+                    </div>
+
+                    <!-- Placeholder Logo Setor de Extensão -->
+                    <div class="reveal flex flex-col items-center gap-4 group" style="transition-delay: 100ms;">
+                        <div class="w-32 h-32 bg-[#111111] border border-white/5 rounded-[2rem] flex items-center justify-center p-6 relative overflow-hidden transition-transform duration-300 hover:-translate-y-2">
+                            <!-- Importe a logo do Setor de Extensão aqui (no atributo src) -->
+                            <img src="img/logo-extensao.png" alt="Setor de Extensão" class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300 absolute inset-0 p-6 z-10" onerror="this.style.opacity='0'">
+                            <iconify-icon icon="lucide:network" class="text-5xl text-white/10 absolute z-0"></iconify-icon>
+                        </div>
+                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-[#1B8B3D]/70 font-bold group-hover:text-[#1B8B3D] transition-colors">Setor de Extensão</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Call to Action -->
+        <section id="initiate" class="py-40 relative bg-[#030303] overflow-hidden border-y border-[#E07B1C]/10">
             <!-- Glow effects -->
             <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] bg-gradient-radial from-[#E07B1C]/15 to-transparent blur-[150px] pointer-events-none"></div>
             <div class="absolute bottom-0 right-0 w-[40vw] h-[40vw] bg-gradient-radial from-[#1B8B3D]/10 to-transparent blur-[120px] pointer-events-none"></div>
