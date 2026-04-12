@@ -69,9 +69,9 @@ O método baseia-se fortemente em "PBL - Problem Based Learning" (Aprendizagem B
 
 ## - Referências Bibliográficas
 
-- GÉRON, Aurélien. *Mãos à Obra: Aprendizado de Máquina com Scikit-Learn, Keras & TensorFlow*. 2. ed. Rio de Janeiro: Alta Books, 2021. 
+- GÉRON, Aurélien. *Mãos à Obra: Aprendizado de Máquina com Scikit-Learn, Keras & TensorFlow*. 2. ed. Rio de Janeiro: Alta Books, 2021.
 - GRUS, Joel. *Data Science do Zero: Primeiras Regras com Python*. 2. ed. Rio de Janeiro: Alta Books, 2021.
-- McKINNEY, Wes. *Python para Análise de Dados: Tratamento de Dados com Pandas, NumPy e Jupyter*. São Paulo: Novatec, 2018. 
+- McKINNEY, Wes. *Python para Análise de Dados: Tratamento de Dados com Pandas, NumPy e Jupyter*. São Paulo: Novatec, 2018.
 - AMARAL, Fabrício. *Introdução à Ciência de Dados: Mineração de Dados e Big Data*. Rio de Janeiro: Alta Books, 2016.
-- HARRISON, Matt. *Machine Learning: Guia de Referência Rápida*. São Paulo: Novatec, 2020. 
+- HARRISON, Matt. *Machine Learning: Guia de Referência Rápida*. São Paulo: Novatec, 2020.
 - COELHO, André C. *Inteligência Artificial Aplicada: Uma Abordagem Prática*. São Paulo: Erica, 2020.
