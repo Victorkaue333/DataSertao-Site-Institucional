@@ -2,9 +2,9 @@
 
 ## Resumo:
 
-O projeto "DataSertão" surge para romper a barreira da concentração tecnológica nos grandes centros, trazendo a Inteligência Artificial para o Semiárido Pernambucano. Com execução prevista entre maio e outubro de 2026, a iniciativa articula ensino, extensão e pesquisa em um ciclo de capacitação estratégica voltado a estudantes de TI e profissionais da região. 
+O projeto "DataSertão" surge para romper a barreira da concentração tecnológica nos grandes centros, trazendo a Inteligência Artificial para o Semiárido Pernambucano. Com execução prevista entre maio e outubro de 2026, a iniciativa articula ensino, extensão e pesquisa em um ciclo de capacitação estratégica voltado a estudantes de TI e profissionais da região.
 
-O cerne do projeto é um curso prático de Machine Learning com Python, focado em modelos clássicos e aplicáveis à realidade local. Indo além da sala de aula, o projeto prevê ações de captação ativa na comunidade e culmina na estruturação de um Grupo de Pesquisa em Dados, que utilizará a expertise adquirida para investigar soluções preditivas para gargalos regionais. 
+O cerne do projeto é um curso prático de Machine Learning com Python, focado em modelos clássicos e aplicáveis à realidade local. Indo além da sala de aula, o projeto prevê ações de captação ativa na comunidade e culmina na estruturação de um Grupo de Pesquisa em Dados, que utilizará a expertise adquirida para investigar soluções preditivas para gargalos regionais.
 
 Com custo operacional reduzido — otimizando laboratórios existentes, softwares de código aberto e plataformas em nuvem (Google Colab e GitHub) — o "DataSertão" demonstra que a alta tecnologia é viável no interior. O impacto esperado é a fixação de talentos qualificados no sertão, promovendo a justiça digital e transformando dados brutos em inteligência para o desenvolvimento social e econômico regional. É o IFSertãoPE unindo o rigor acadêmico à vocação de transformar vidas através da inovação.
 
