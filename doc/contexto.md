@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Visão Geral do Projeto
+## 1. Visão Geral do Projeto:
 
 DataSertão é um projeto educacional focado no ensino de Ciência de Dados, Análise de Dados e Machine Learning, com o objetivo de democratizar o acesso ao conhecimento tecnológico para pessoas do interior e regiões menos favorecidas do Brasil, especialmente do sertão.
 
@@ -15,7 +15,7 @@ O nome **DataSertão** representa essa fusão entre:
 
 ---
 
-## 2. Objetivo do Projeto
+## 2. Objetivo do Projeto:
 
 O objetivo principal do DataSertão é ensinar e capacitar pessoas em tecnologias de dados, preparando alunos para o mercado de tecnologia através de conteúdos práticos e aplicados.
 
@@ -35,7 +35,7 @@ O foco é transformar iniciantes em profissionais capazes de trabalhar com dados
 
 ---
 
-## 3. Público-Alvo
+## 3. Público-Alvo:
 
 O projeto é voltado principalmente para:
 
@@ -49,11 +49,11 @@ O curso terá uma linguagem didática, acessível e prática.
 
 ---
 
-## 4. Identidade Visual do Projeto
+## 4. Identidade Visual do Projeto:
 
 A identidade visual do DataSertão mistura elementos de tecnologia com elementos do sertão brasileiro.
 
-### Elementos presentes no logo
+### Elementos presentes no logo:
 
 | Elemento | Significado |
 |---|---|
@@ -63,7 +63,7 @@ A identidade visual do DataSertão mistura elementos de tecnologia com elementos
 | Gráfico de dados 📈 | Representa análise de dados e ciência de dados |
 | Partículas digitais | Simbolizam dados e informação |
 
-### Cores principais
+### Cores principais:
 
 | Cor | Significado |
 |---|---|
@@ -73,7 +73,7 @@ A identidade visual do DataSertão mistura elementos de tecnologia com elementos
 
 ---
 
-## 5. Estrutura do Curso
+## 5. Estrutura do Curso:
 
 O curso será dividido em módulos progressivos.
 
