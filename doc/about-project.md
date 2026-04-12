@@ -10,13 +10,13 @@ Com custo operacional reduzido — otimizando laboratórios existentes, software
 
 ## Justificativa:
 
-A execução do projeto DataSertão justifica-se pela necessidade estratégica de converter o potencial técnico do Semiárido em inovação real e aplicada. Atualmente, o IFSertãoPE forma profissionais com base em lógica e programação, porém a ausência de ofertas públicas e gratuitas de especialização em Inteligência Artificial (IA) cria um "teto de vidro" tecnológico. Esse cenário limita a ascensão desses talentos e estimula a evasão de cérebros para grandes centros urbanos. 
+A execução do projeto DataSertão justifica-se pela necessidade estratégica de converter o potencial técnico do Semiárido em inovação real e aplicada. Atualmente, o IFSertãoPE forma profissionais com base em lógica e programação, porém a ausência de ofertas públicas e gratuitas de especialização em Inteligência Artificial (IA) cria um "teto de vidro" tecnológico. Esse cenário limita a ascensão desses talentos e estimula a evasão de cérebros para grandes centros urbanos.
 
 O projeto atua como o elo fundamental entre a programação básica e a moderna economia de dados. Por que implementar o DataSertão?:
 
-- **Justiça Tecnológica:** Democratiza o acesso ao Machine Learning, ferramenta hoje restrita a grandes corporações, dando a possibilidade para que o estudante do interior domine métodos preditivos para resolver problemas locais, como otimização no agronegócio e gestão de recursos hídricos. 
-- **Ecossistema de Permanência:** Ao propor a fundação de um Grupo de Pesquisa em Ciência de Dados, o projeto oferece uma perspectiva de continuidade acadêmica e profissional no próprio campus, fixando inteligência qualificada no sertão. 
-- **Eficiência Institucional:** O uso de infraestrutura existente e ferramentas Open Source (Python, Colab, GitHub) garante uma altíssima relação custo-benefício, entregando formação de ponta com baixo investimento financeiro. 
+- **Justiça Tecnológica:** Democratiza o acesso ao Machine Learning, ferramenta hoje restrita a grandes corporações, dando a possibilidade para que o estudante do interior domine métodos preditivos para resolver problemas locais, como otimização no agronegócio e gestão de recursos hídricos.
+- **Ecossistema de Permanência:** Ao propor a fundação de um Grupo de Pesquisa em Ciência de Dados, o projeto oferece uma perspectiva de continuidade acadêmica e profissional no próprio campus, fixando inteligência qualificada no sertão.
+- **Eficiência Institucional:** O uso de infraestrutura existente e ferramentas Open Source (Python, Colab, GitHub) garante uma altíssima relação custo-benefício, entregando formação de ponta com baixo investimento financeiro.
 
 Implementar o DataSertão é responder ao anseio da comunidade por uma educação que une empregabilidade de elite e rigor científico, cumprindo a missão do IF de interiorizar o desenvolvimento tecnológico e social de Pernambuco.
 
