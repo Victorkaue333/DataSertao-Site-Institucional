@@ -11,11 +11,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     
-    <!-- GSAP & ScrollTrigger -->
+    <!-- GSAP & Plugins -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
 </head>
 <body>
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-[#0A0A0A] flex items-center justify-center">
+        <div class="flex items-center gap-2">
+            <span class="text-4xl md:text-5xl font-bold tracking-tighter font-serif text-white">DataSertão</span>
+            <span class="w-3 h-10 bg-[#E07B1C] animate-pulse"></span>
+        </div>
+    </div>
     <div class="min-h-screen bg-[#0A0A0A] selection:bg-[#E07B1C] selection:text-black relative">
         <!-- Background  -->
         <div class="fixed inset-0 pointer-events-none z-0">
@@ -28,15 +36,16 @@
 
         <!-- Navigation -->
         <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] py-8">
-            <div id="nav-inner" class="max-w-7xl mx-auto px-8 flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
+            <div id="nav-inner" class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
                 <a href="#" id="nav-logo-link" class="text-2xl font-bold tracking-tighter font-serif flex items-center gap-2">
                     DataSertão<span class="text-[#E07B1C]"></span>
                 </a>
                 
-                <div class="hidden md:flex items-center space-x-12">
-                    <a href="#sobre" id="nav-link-frontier" class="text-xs uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Fronteira</a>
-                    <a href="#jornada" id="nav-link-paths" class="text-xs uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Caminhos</a>
-                    <a href="#resultados" id="nav-link-legacy" class="text-xs uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Legado</a>
+                <div class="hidden lg:flex items-center space-x-10">
+                    <a href="#sobre" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Sobre o Projeto</a>
+                    <a href="#pilares" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Pilares</a>
+                    <a href="#jornada" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Cronograma</a>
+                    <a href="#equipe" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Equipe</a>
                 </div>
 
                 <a href="#initiate" id="nav-cta-link" class="inline-flex items-center justify-center px-8 py-3 rounded-full text-xs font-semibold uppercase tracking-widest bg-white text-black hover:scale-105 transition-all duration-300">
@@ -58,7 +67,7 @@
                         <div class="reveal" style="transition-delay: 200ms;">
                             <h1 class="text-6xl md:text-8xl lg:text-[7.5rem] font-medium leading-[1] tracking-tighter mb-8 text-white font-serif italic text-glow-subtle">
                                 DataSertão:<span class="not-italic text-white/90">.</span><br />
-                                <span class="text-white/80 font-light">IA vinda do coração do sertão.</span>
+                                <span id="typewriter-text" class="text-white/80 font-light min-h-[1.5em] inline-block"></span>
                             </h1>
                         </div>
                         
@@ -150,9 +159,9 @@
                     </h3>
                 </div>
 
-                <div class="grid md:grid-cols-3 gap-8">
+                <div class="grid md:grid-cols-3 gap-8 tilt-container">
                     <!-- Pillar 1 -->
-                    <div class="reveal parallax-card-up bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-[#E07B1C]/30 transition-colors">
+                    <div class="tilt-card reveal parallax-card-up bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-[#E07B1C]/30 transition-colors">
                         <iconify-icon icon="lucide:file-code-2" class="text-5xl mb-8 text-white/80"></iconify-icon>
                         <h4 class="text-2xl font-serif text-white mb-4">Ecossistema Python</h4>
                         <p class="text-white/40 leading-relaxed font-light">
@@ -160,7 +169,7 @@
                         </p>
                     </div>
                     <!-- Pillar 2 -->
-                    <div class="reveal bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-[#1B8B3D]/30 transition-colors" style="transition-delay: 200ms;">
+                    <div class="tilt-card reveal bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-[#1B8B3D]/30 transition-colors" style="transition-delay: 200ms;">
                         <iconify-icon icon="lucide:brain-circuit" class="text-5xl text-[#1B8B3D] mb-8"></iconify-icon>
                         <h4 class="text-2xl font-serif text-white mb-4">Machine Learning</h4>
                         <p class="text-white/40 leading-relaxed font-light">
@@ -168,7 +177,7 @@
                         </p>
                     </div>
                     <!-- Pillar 3 -->
-                    <div class="reveal parallax-card-down bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-white/30 transition-colors" style="transition-delay: 400ms;">
+                    <div class="tilt-card reveal parallax-card-down bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-white/30 transition-colors" style="transition-delay: 400ms;">
                         <iconify-icon icon="lucide:network" class="text-5xl text-[#E07B1C] mb-8"></iconify-icon>
                         <h4 class="text-2xl font-serif text-white mb-4">PBL e Extensão</h4>
                         <p class="text-white/40 leading-relaxed font-light">
@@ -287,9 +296,9 @@
                     </h3>
                 </div>
 
-                <div class="flex flex-col md:flex-row justify-center gap-8 lg:gap-16 items-center">
+                <div class="flex flex-col md:flex-row justify-center gap-8 lg:gap-16 items-center tilt-container">
                     <!-- Professor -->
-                    <div class="reveal w-full max-w-sm bg-[#0C120E] border border-[#1B8B3D]/20 rounded-[3rem] p-10 text-center hover:-translate-y-2 transition-transform duration-500 shadow-2xl relative shadow-[#1B8B3D]/5">
+                    <div class="tilt-card reveal w-full max-w-sm bg-[#0C120E] border border-[#1B8B3D]/20 rounded-[3rem] p-10 text-center hover:-translate-y-2 transition-transform duration-500 shadow-2xl relative shadow-[#1B8B3D]/5">
                         <div class="w-32 h-32 mx-auto rounded-full bg-black mb-6 flex items-center justify-center border-4 border-[#1B8B3D]/30 overflow-hidden relative">
                             <iconify-icon icon="lucide:user" class="text-4xl text-white/30"></iconify-icon>
                         </div>
@@ -300,7 +309,7 @@
 
                     <div class="flex flex-col sm:flex-row gap-8">
                         <!-- Monitor 1 -->
-                        <div class="reveal bg-[#111111] border border-white/5 rounded-3xl p-8 text-center hover:-translate-y-2 transition-transform duration-500 w-full sm:w-64" style="transition-delay: 100ms;">
+                        <div class="tilt-card reveal bg-[#111111] border border-white/5 rounded-3xl p-8 text-center hover:-translate-y-2 transition-transform duration-500 w-full sm:w-64" style="transition-delay: 100ms;">
                             <div class="w-20 h-20 mx-auto rounded-full bg-white/5 mb-4 flex items-center justify-center border border-white/10">
                                 <iconify-icon icon="lucide:user" class="text-2xl text-white/30"></iconify-icon>
                             </div>
@@ -309,7 +318,7 @@
                             <p class="text-xs text-white/40 leading-relaxed font-light">Mentoria aos discentes e auxílio nos laboratórios.</p>
                         </div>
                         <!-- Monitor 2 -->
-                        <div class="reveal bg-[#111111] border border-white/5 rounded-3xl p-8 text-center hover:-translate-y-2 transition-transform duration-500 w-full sm:w-64" style="transition-delay: 200ms;">
+                        <div class="tilt-card reveal bg-[#111111] border border-white/5 rounded-3xl p-8 text-center hover:-translate-y-2 transition-transform duration-500 w-full sm:w-64" style="transition-delay: 200ms;">
                             <div class="w-20 h-20 mx-auto rounded-full bg-white/5 mb-4 flex items-center justify-center border border-white/10">
                                 <iconify-icon icon="lucide:user" class="text-2xl text-white/30"></iconify-icon>
                             </div>

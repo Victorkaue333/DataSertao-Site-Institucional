@@ -1,5 +1,26 @@
-        // Registrar plugin do GSAP
-        gsap.registerPlugin(ScrollTrigger);
+        // Registrar plugins do GSAP
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        // 0. Preloader & Typewriter Effect
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            
+            // Fade out preloader
+            tl.to('#preloader', {
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power2.inOut',
+                onComplete: () => {
+                    document.getElementById('preloader').style.display = 'none';
+                }
+            })
+            // Typewriter no hero section
+            .to("#typewriter-text", {
+                text: "IA vinda do coração do sertão.",
+                duration: 2.5,
+                ease: "none",
+            }, "-=0.2"); // Começa um pouco antes de terminar o fadeout
+        });
 
         // 1. Reveal Elements with GSAP ScrollTrigger
         const revealElements = document.querySelectorAll('.reveal');
@@ -35,14 +56,14 @@
                 if (self.direction === 1 || window.scrollY > 50) {
                     nav.classList.add('py-3');
                     nav.classList.remove('py-8');
-                    navInner.classList.add('bg-white/10', 'backdrop-blur-xl', 'border', 'border-white/10', 'rounded-full', 'px-8', 'py-3', 'shadow-lg', 'shadow-black/30');
-                    navInner.classList.remove('px-8');
-                    navInner.style.maxWidth = '900px';
+                    navInner.classList.add('bg-white/10', 'backdrop-blur-xl', 'border', 'border-white/10', 'rounded-full', 'py-3', 'shadow-lg', 'shadow-black/30', 'px-10', 'md:px-16');
+                    navInner.classList.remove('px-6', 'md:px-12');
+                    navInner.style.maxWidth = '950px';
                 } else if (window.scrollY <= 50) {
                     nav.classList.remove('py-3');
                     nav.classList.add('py-8');
-                    navInner.classList.remove('bg-white/10', 'backdrop-blur-xl', 'border', 'border-white/10', 'rounded-full', 'py-3', 'shadow-lg', 'shadow-black/30');
-                    navInner.classList.add('px-8');
+                    navInner.classList.remove('bg-white/10', 'backdrop-blur-xl', 'border', 'border-white/10', 'rounded-full', 'py-3', 'shadow-lg', 'shadow-black/30', 'px-10', 'md:px-16');
+                    navInner.classList.add('px-6', 'md:px-12');
                     navInner.style.maxWidth = '80rem';
                 }
             }
@@ -91,7 +112,39 @@
             });
         }
 
-        // 4. Update Time Clock
+        // 4. Efeito 3D Tilt Hover nos Cartões
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                // Cálculo da rotação (multiplicador regula a inclinação máxima)
+                const rotateX = ((y - centerY) / centerY) * -12; 
+                const rotateY = ((x - centerX) / centerX) * 12;
+                
+                gsap.to(card, {
+                    rotateX: rotateX,
+                    rotateY: rotateY,
+                    transformPerspective: 1000,
+                    ease: "power1.out",
+                    duration: 0.3
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    rotateX: 0,
+                    rotateY: 0,
+                    ease: "power3.out",
+                    duration: 0.8
+                });
+            });
+        });
+
+        // 5. Update Time Clock
         function updateTime() {
             const clockEl = document.getElementById('current-time');
             if (!clockEl) return;
