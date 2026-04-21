@@ -19,6 +19,7 @@ Acesse o site oficial em: **[data-sertao-site-institucional.vercel.app](https://
 O **DataSertão** rompe a barreira da concentração tecnológica nos grandes pólos. O projeto visa capacitar estudantes de TI e profissionais da região através de um curso intensivo de Machine Learning focado no ecossistema Python.
 
 ### Metas Centrais:
+
 - **Capacitação Estratégica:** Formação em Python, Pandas, NumPy e modelos preditivos.
 - **Fixação de Talentos:** Criar oportunidades para que a inteligência qualificada permaneça e transforme o interior.
 - **Inovação Regional:** Desenvolvimento de protótipos que resolvam gargalos reais do sertão (recursos hídricos, agronegócio, etc).
