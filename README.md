@@ -1,63 +1,83 @@
-# DataSertão: Site Institucional:
+# 🌵 DataSertão: O Futuro dos Dados no Sertão
 
-[![DataSertão](https://img.shields.io/badge/Projeto-Extens%C3%A3o%20e%20Pesquisa-1B8B3D)](https://datasertao.example.com)
-[![Stack](https://img.shields.io/badge/Tecnologias-HTML5%20%7C%20TailwindCSS%20%7C%20VanillaJS-E07B1C)]()
+[![DataSertão Deploy](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://data-sertao-site-institucional.vercel.app/)
+[![Projeto de Extensão](https://img.shields.io/badge/Projeto-Extens%C3%A3o%20%26%20Pesquisa-1B8B3D?style=for-the-badge)](https://www.ifsertao-pe.edu.br/)
+[![Tech Stack](https://img.shields.io/badge/Stack-HTML5%20%7C%20CSS3%20%7C%20JS-E07B1C?style=for-the-badge)]()
 
-Esse projeto consiste na criação da Landing Page Institucional oficial do projeto **DataSertão**, uma iniciativa que articula ensino, extensão e pesquisa para trazer a Inteligência Artificial e o Machine Learning para o coração do Semiárido Pernambucano, precisamente em Floresta-PE. O site serve como um hub de comunicação, apresentando a missão, os pilares, as metas e a equipe por trás do projeto, além de direcionar visitantes para os repositórios de código e materiais educacionais.
+Este repositório contém o **Site Institucional** oficial do projeto **DataSertão**. Uma iniciativa pioneira que articula ensino, extensão e pesquisa para democratizar o acesso à Inteligência Artificial e Machine Learning no Semiárido Pernambucano, com base em Floresta-PE.
 
-## 🌵 Sobre o Projeto:
+---
 
-O **DataSertão** rompe a barreira de concentração tecnológica nos grandes pólos. O projeto visa capacitar estudantes de TI e profissionais da região através de um curso intensivo de Machine Learning focado no ecossistema Python (Google Colab, Pandas, Numpy, Regressão, KNN). A meta central é fixar talentos no interior para que criem **protótipos preditivos** que resolvam gargalos regionais, consolidando um forte Grupo de Pesquisa formal no sertão.
+## 🔗 Link de Acesso
+Acesse o site oficial em: **[data-sertao-site-institucional.vercel.app](https://data-sertao-site-institucional.vercel.app/)**
 
+---
 
-## 🚀 Tecnologias da Landing Page
+## 🚀 Sobre o Movimento
 
-O desenvolvimento do front-end institucional abandonou templates genéricos ou pesados, optando pro abordagens fluidas e elegantes alinhadas com a estética de Inteligência Artificial moderna:
+O **DataSertão** rompe a barreira da concentração tecnológica nos grandes pólos. O projeto visa capacitar estudantes de TI e profissionais da região através de um curso intensivo de Machine Learning focado no ecossistema Python.
 
-- **HTML5:** Estruturamento semântico, clean e responsivo.
-- **Tailwind CSS:** Toda a interface foi estilizada usando Tailwind importado via CDN para facilitar configurações ágeis, com destaque para a construção de backgrounds degradês escuros e animações nativas. 
-- **Vanilla JavaScript:** Controla todo o observador de interseção (efeitos `scroll-reveal`), manipulação de links da nav e monitoramento do DOM. Sem dependências pesadas.
-- **Spline 3D:** Modelos em três dimensões interativos embarcados de forma nativa para proporcionar uma página de impacto ("wow factor").
+### Metas Centrais:
+- **Capacitação Estratégica:** Formação em Python, Pandas, NumPy e modelos preditivos.
+- **Fixação de Talentos:** Criar oportunidades para que a inteligência qualificada permaneça e transforme o interior.
+- **Inovação Regional:** Desenvolvimento de protótipos que resolvam gargalos reais do sertão (recursos hídricos, agronegócio, etc).
 
-## 📂 Estrutura das Pastas:
+---
 
-O projeto é organizado de forma modular para facilitar a manutenção e escalabilidade, com uma clara separação entre estilos, scripts e documentação:
+## 🛠️ Tecnologias e Design
+
+A interface foi construída com foco em **performance** e **estética moderna**, utilizando uma abordagem de "Premium Dark Mode" com toques de Pixel Art regional.
+
+- **HTML5 Semântico:** Estrutura focada em SEO e acessibilidade.
+- **Vanilla CSS (Modern Custom Properties):** Design system baseado em variáveis para controle total de cores e animações.
+- **Vanilla JavaScript & GSAP:** Animações fluidas, efeitos de scroll-reveal e interatividade avançada.
+- **Pixel Art SVG:** Elementos visuais autorais que celebram a cultura nordestina integrados à tecnologia.
+
+---
+
+## 📂 Estrutura do Projeto
 
 ```text
 DataSertao-Site-Institucional/
 ├── css/
-│   └── styles.css        # Animações globais e diretrizes auxiliares
-├── doc/
-│   ├── about-project.md  # O "Whitepaper" (Escopo e metas do projeto original)
-│   └── ...               # Planos da arquitetura gerados do design system
+│   └── styles.css        # Design System e Animações GSAP
 ├── js/
-│   └── main.js           # Funções de interação de DOM e animações
-├── index.html            # Estrutura principal da Landing Page
-└── README.md             # Esta documentação da raiz inicial
+│   └── main.js           # Lógica de animação e interatividade
+├── imgs/
+│   ├── equipe/           # Fotos dos integrantes
+│   ├── logos/            # Identidade visual
+│   └── parceiros/        # Logos das instituições apoiadoras
+├── index.html            # Estrutura principal
+└── README.md             # Documentação
 ```
-
-## 🌐 Mapeamento e Estudo de Navegação:
-
-O design obedece rigorosamente uma identidade de tons Black / Deep Gray, intercalados e acionados com tipografia elegante e pontuais cores da identidade (Laranja resiliência e Verde natureza/dados).
-
-O site perpassa as seções essenciais do movimento técnico:
-
-- **Hero:** Impacto de um design imersivo em 3D.
-- **O Movimento:** Resumo da estratégia técnica educacional.
-- **Pilares e Metas:** Diagramação do ensino e a "Linha do tempo" prática entre Maio e Outubro.
-- **Saídas e Liderança:** Os produtos (Outputs) gerados, hub do GitHub listado, e os Orientadores e Monitores expostos.
 
 ---
 
-## Ideias de futuras implementações:
+## 📅 Jornada 2026
 
-Aqui estão algumas sugestões de seções adicionais que poderiam ser implementadas para enriquecer ainda mais a Landing Page do DataSertão:
+1. **Maio:** Mobilização e Seleção.
+2. **Junho:** Fundamentos de Dados (Pandas & NumPy).
+3. **Julho:** Modelagem Preditiva (Regressão & KNN).
+4. **Agosto:** Consolidando Protótipos.
+5. **Set/Out:** Socialização & Grupo de Pesquisa (PIBIC).
 
-- **Blog de Atualizações:** Seção dedicada a notícias, eventos e conquistas do projeto.
-- **Depoimentos:** Espaço para relatos de alunos e parceiros sobre a experiência com o DataSertão.
-- **Área de Recursos:** Biblioteca de materiais educacionais, tutoriais e links úteis para a comunidade.
-- **Integração com Redes Sociais:** Links para perfis oficiais do projeto e compartilhamento de conteúdo.
+---
 
+## 👥 Equipe Técnica
+
+- **Prof. João:** Orientador do Projeto.
+- **Victor Kauê:** Apoio Tecnológico & Desenvolvimento.
+- **Giselle Souza:** Apoio Tecnológico & Mentoria.
+
+---
+
+## 📜 Licença e Créditos
+
+Desenvolvido por **Victor Kauê** e **Giselle Novaes**.
+*Transformando dados em Justiça Tecnológica.*
+
+---
 <p align="center">
-  Create by <b>Victor Kauê</b> and <b>Giselle Novaes</b> • Transformando dados em Justiça Tecnológica.
+  <b>DataSertão - IFSertãoPE Campus Floresta</b>
 </p>
+
