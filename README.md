@@ -79,7 +79,7 @@ DataSertao-Site-Institucional/
 
 ---
 
-## 👥 Equipe Técnica
+## 👥 Equipe Técnica:
 
 - **Prof. João:** Orientador do Projeto.
 - **Victor Kauê:** Apoio Tecnológico & Desenvolvimento.
