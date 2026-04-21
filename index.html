@@ -129,11 +129,13 @@
             width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding-left: 20px;
+            padding-right: 20px;
         }
 
         section {
-            padding: 80px 0;
+            padding-top: 100px;
+            padding-bottom: 100px;
             position: relative;
         }
 
@@ -161,13 +163,6 @@
 
         .fade-up {
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
         }
 
         /* 1. NAV */
@@ -1074,6 +1069,8 @@
     </footer>
 
     <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             
@@ -1108,44 +1105,49 @@
                 });
             });
 
-            // 2. Intersection Observer for Fade-Up Animations & Progress Bar
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
+            // 2. GSAP ScrollTrigger for Fade-Up Animations & Progress Bar
+            gsap.registerPlugin(ScrollTrigger);
 
-            const progressBar = document.getElementById('progress-bar');
-            const progressText = document.getElementById('progress-text');
-            let progressAnimated = false;
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        
-                        // Check if it's the progress container
-                        if (entry.target.classList.contains('progress-container') && !progressAnimated) {
-                            setTimeout(() => {
-                                progressBar.style.width = '20%';
-                                // Animate text 0 to 20
-                                let count = 0;
-                                const interval = setInterval(() => {
-                                    count++;
-                                    progressText.textContent = count + '%';
-                                    if(count >= 20) clearInterval(interval);
-                                }, 75); // 20 * 75 = 1500ms (1.5s)
-                            }, 300);
-                            progressAnimated = true;
+            gsap.utils.toArray('.fade-up').forEach(el => {
+                gsap.fromTo(el, 
+                    { opacity: 0, y: 30 },
+                    {
+                        opacity: 1, 
+                        y: 0,
+                        duration: 0.8,
+                        ease: "power2.out",
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
                         }
-
-                        observer.unobserve(entry.target);
                     }
-                });
-            }, observerOptions);
+                );
+            });
 
-            document.querySelectorAll('.fade-up').forEach(el => {
-                observer.observe(el);
+            ScrollTrigger.create({
+                trigger: ".progress-container",
+                start: "top 85%",
+                once: true,
+                onEnter: () => {
+                    gsap.to("#progress-bar", {
+                        width: "20%",
+                        duration: 1.5,
+                        ease: "power2.inOut",
+                        delay: 0.3
+                    });
+                    
+                    let countObj = { val: 0 };
+                    gsap.to(countObj, {
+                        val: 20,
+                        duration: 1.5,
+                        ease: "power2.inOut",
+                        delay: 0.3,
+                        onUpdate: function() {
+                            document.getElementById('progress-text').textContent = Math.round(countObj.val) + '%';
+                        }
+                    });
+                }
             });
 
             // 3. Hero Stars Twinkle Generator
