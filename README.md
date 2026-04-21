@@ -1,4 +1,4 @@
-# 🌵 DataSertão: O Futuro dos Dados no Sertão
+# 🌵 DataSertão - O Futuro dos Dados no Sertão:
 
 [![DataSertão Deploy](https://img.shields.io/badge/Deploy-Vercel-black?style=for-the-badge&logo=vercel)](https://data-sertao-site-institucional.vercel.app/)
 [![Projeto de Extensão](https://img.shields.io/badge/Projeto-Extens%C3%A3o%20%26%20Pesquisa-1B8B3D?style=for-the-badge)](https://www.ifsertao-pe.edu.br/)
@@ -8,7 +8,8 @@ Este repositório contém o **Site Institucional** oficial do projeto **DataSert
 
 ---
 
-## 🔗 Link de Acesso
+## 🔗 Link de Acesso:
+
 Acesse o site oficial em: **[data-sertao-site-institucional.vercel.app](https://data-sertao-site-institucional.vercel.app/)**
 
 ---
@@ -35,7 +36,7 @@ A interface foi construída com foco em **performance** e **estética moderna**,
 
 ---
 
-## 📂 Estrutura do Projeto
+## 📂 Estrutura do Projeto:
 
 ```text
 DataSertao-Site-Institucional/
