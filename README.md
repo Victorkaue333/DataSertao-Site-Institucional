@@ -69,7 +69,7 @@ DataSertao-Site-Institucional/
 
 ---
 
-## 📅 Jornada 2026
+## 📅 Jornada 2026:
 
 1. **Maio:** Mobilização e Seleção.
 2. **Junho:** Fundamentos de Dados (Pandas & NumPy).
