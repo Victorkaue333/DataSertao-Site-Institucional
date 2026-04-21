@@ -39,6 +39,8 @@ A interface foi construída com foco em **performance** e **estética moderna**,
 
 ## 📂 Estrutura do Projeto:
 
+O projeto é organizado de forma modular para facilitar a manutenção e escalabilidade, com pastas dedicadas para estilos, scripts, imagens e documentação. Veja a estrutura completa abaixo:
+
 ```text
 DataSertao-Site-Institucional/
 ├──  css
