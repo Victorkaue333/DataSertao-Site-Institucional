@@ -222,22 +222,50 @@
         .hero-content {
             position: relative;
             z-index: 10;
-            max-width: 800px;
-            text-align: center;
+            width: 100%;
+            max-width: 1000px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            text-align: center;
+            gap: 3rem;
         }
 
-        .hero-logo {
-            width: 120px;
-            height: 120px;
+        @media (min-width: 992px) {
+            .hero-content {
+                flex-direction: row;
+                text-align: left;
+                justify-content: space-between;
+            }
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-logo-floating {
+            width: clamp(150px, 20vw, 280px);
+            height: clamp(150px, 20vw, 280px);
             object-fit: cover;
             border-radius: 50%;
-            border: 2px solid var(--c-orange);
-            outline: 3px solid rgba(232, 120, 10, 0.2);
-            margin-bottom: 1.5rem;
-            display: inline-block;
+            border: 4px solid var(--c-orange);
+            outline: 6px solid rgba(232, 120, 10, 0.2);
+            box-shadow: 0 0 40px rgba(232, 120, 10, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
         }
 
         .hero-label {
@@ -247,17 +275,14 @@
         }
 
         .hero-title {
-            font-size: clamp(24px, 5vw, 42px);
+            font-size: clamp(24px, 5vw, 48px);
             margin-bottom: 1.5rem;
             line-height: 1.3;
         }
 
         .hero-subtitle {
-            font-size: 24px;
+            font-size: 20px;
             margin-bottom: 2.5rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
         }
 
         .hero-actions {
@@ -265,6 +290,12 @@
             gap: 1rem;
             flex-wrap: wrap;
             justify-content: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-actions {
+                justify-content: flex-start;
+            }
         }
 
         .scanlines {
