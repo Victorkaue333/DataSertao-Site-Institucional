@@ -1,503 +1,1155 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DataSertão - Site Institucional</title>
-    <link rel="icon" type="image/svg+xml" href="https://api.iconify.design/lucide/brain-circuit.svg?color=%23E07B1C">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <title>DataSertão - Machine Learning no Semiárido</title>
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
     
-    <!-- GSAP & Plugins -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <style>
+        :root {
+            /* Cores do logo — primárias */
+            --c-orange:     #E8780A;   
+            --c-amber:      #F5A623;   
+            --c-green:      #3A7D44;   
+            --c-green-dark: #2A5C32;   
+            --c-red-data:   #D94F2A;   
+
+            /* Expansão — universo dados/ML */
+            --c-cyan:       #00E5FF;   
+            --c-cyan-dim:   #00B4CC;   
+            --c-gold:       #FFD700;   
+
+            /* Fundos e estrutura */
+            --c-bg:         #0D1117;   
+            --c-bg-2:       #161B22;   
+            --c-bg-3:       #1C2128;   
+            --c-brown:      #8B4513;   
+            --c-brown-dark: #2C1A08;   
+
+            /* Texto */
+            --c-text:       #E6EDF3;   
+            --c-text-muted: #8B949E;   
+            --c-text-dim:   #484F58;   
+
+            /* Bordas */
+            --c-border:     rgba(230, 157, 10, 0.15);   
+            --c-border-em:  rgba(232, 120, 10, 0.40);   
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 300;
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, .font-press {
+            font-family: 'Press Start 2P', cursive;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        h1 { font-size: 28px; }
+        h2 { font-size: 16px; margin-bottom: 2rem; color: var(--c-text); }
+        
+        .font-vt {
+            font-family: 'VT323', monospace;
+            font-weight: 400;
+        }
+
+        .text-cyan { color: var(--c-cyan); }
+        .text-orange { color: var(--c-orange); }
+        .text-muted { color: var(--c-text-muted); }
+        .text-amber { color: var(--c-amber); }
+        .text-gold { color: var(--c-gold); }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--c-orange);
+            color: #fff;
+            box-shadow: 3px 3px 0 var(--c-brown-dark);
+            border: none;
+        }
+
+        .btn-primary:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--c-brown-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--c-cyan);
+            border: 1px solid var(--c-cyan);
+            box-shadow: 3px 3px 0 rgba(0, 229, 255, 0.2);
+        }
+
+        .btn-outline:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 rgba(0, 229, 255, 0.2);
+        }
+
+        /* LAYOUT UTILS */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* ANIMATIONS */
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background-color: #fff;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 1. NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            background-color: var(--c-bg);
+            border-bottom: 1px solid var(--c-border-em);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            color: var(--c-text);
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--c-cyan);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--c-cyan);
+        }
+
+        /* 2. HERO */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 70px; /* Offset nav */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero-label {
+            font-size: 22px;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: clamp(24px, 5vw, 42px);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.05),
+                rgba(0, 0, 0, 0.05) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .hero-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            z-index: 1;
+        }
+
+        /* 3. O MOVIMENTO */
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .sobre-text p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .sobre-stats {
+            border: 1px solid var(--c-border-em);
+            background-color: var(--c-bg-2);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-num {
+            font-family: 'VT323', monospace;
+            font-size: clamp(48px, 6vw, 64px);
+            color: var(--c-gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: 'VT323', monospace;
+            font-size: 16px;
+            color: var(--c-text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .tags {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: rgba(232, 120, 10, 0.1);
+            border: 1px solid var(--c-border-em);
+            color: var(--c-amber);
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            padding: 0.2rem 0.8rem;
+        }
+
+        /* 4. PILARES */
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--c-bg-2);
+            border: 1px solid var(--c-border);
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--c-border-em);
+        }
+
+        .card-pixel {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 10px;
+            height: 10px;
+            background-color: var(--c-orange);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-icon svg {
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+        }
+
+        .card-title {
+            font-size: 12px; /* A bit larger than 9px for readability */
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card-body {
+            font-size: 14px;
+        }
+
+        /* 5. CRONOGRAMA */
+        .timeline {
+            position: relative;
+            margin-top: 3rem;
+            border-left: 2px solid var(--c-border-em);
+            padding-left: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px; /* 32px + 1px border */
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background-color: var(--c-orange);
+            border: 4px solid var(--c-bg);
+        }
+
+        .timeline-month {
+            display: inline-block;
+            background-color: var(--c-orange);
+            color: var(--c-bg);
+            font-size: 10px;
+            padding: 0.3rem 0.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-container {
+            margin-bottom: 3rem;
+            background-color: var(--c-bg-2);
+            border: 1px solid var(--c-border);
+            padding: 1.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+        }
+
+        .progress-bar-bg {
+            height: 20px;
+            background-color: var(--c-bg-3);
+            border: 1px solid var(--c-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--c-orange),
+                var(--c-orange) 10px,
+                var(--c-amber) 10px,
+                var(--c-amber) 20px
+            );
+            transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 6. EQUIPE */
+        .equipe-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .equipe-card {
+            background-color: var(--c-bg-2);
+            border: 1px solid var(--c-border);
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--c-orange);
+            outline: 3px solid rgba(232, 120, 10, 0.2);
+            margin-bottom: 1.5rem;
+            background-color: var(--c-bg-3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .avatar svg {
+            width: 60%;
+            height: 60%;
+            fill: var(--c-text-muted);
+            image-rendering: pixelated;
+        }
+
+        .equipe-nome {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+
+        .equipe-cargo {
+            font-size: 13px;
+            margin-bottom: 1rem;
+        }
+
+        /* 7. OUTPUT */
+        .output-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .output-card {
+            background-color: var(--c-bg-3);
+            border: 1px solid var(--c-border);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .output-num {
+            font-family: 'VT323', monospace;
+            font-size: 56px;
+            color: var(--c-gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .output-label {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        /* 8. PARCEIROS */
+        .parceiros-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            background-color: var(--c-bg-2);
+            border: 1px solid var(--c-border);
+        }
+
+        .parceiros-row h2 {
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .parceiro-logo {
+            font-family: 'VT323', monospace;
+            font-size: 24px;
+            color: var(--c-text-muted);
+            filter: brightness(0.7);
+            transition: filter 0.2s;
+        }
+
+        .parceiro-logo:hover {
+            filter: brightness(1);
+            color: #fff;
+        }
+
+        /* 9. CTA FINAL */
+        #cta {
+            background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-brown-dark) 100%);
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(16px, 4vw, 24px);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .cta-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* 10. FOOTER */
+        footer {
+            background-color: var(--c-brown-dark);
+            border-top: 3px solid var(--c-orange);
+            padding: 4rem 0 2rem;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-desc {
+            max-width: 300px;
+            color: var(--c-text-muted);
+        }
+
+        .footer-title {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 12px;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--c-text-muted);
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--c-orange);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--c-text-dim);
+            font-size: 12px;
+        }
+
+        /* MEDIA QUERIES */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+
+            .sobre-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .pilares-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .equipe-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .output-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .hero-title {
+                font-size: 42px;
+            }
+            
+            .output-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Custom Preloader -->
-    <div id="preloader" class="fixed inset-0 bg-[#050505] z-[9999] flex flex-col justify-center items-center transition-opacity duration-700 overflow-hidden">
+    <div class="scanlines"></div>
+
+    <!-- 1. NAV -->
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo font-press">DATA<span class="text-orange">SERTÃO</span></a>
+            <ul class="nav-links">
+                <li><a href="#sobre" class="nav-link">O Movimento</a></li>
+                <li><a href="#pilares" class="nav-link">Pilares</a></li>
+                <li><a href="#cronograma" class="nav-link">Jornada</a></li>
+                <li><a href="#equipe" class="nav-link">Equipe</a></li>
+            </ul>
+            <a href="#inscreva-se" class="btn btn-primary">Inscreva-se</a>
+        </div>
+    </nav>
+
+    <!-- 2. HERO -->
+    <header id="hero">
+        <div id="stars-container"></div>
+        <div class="container hero-content fade-up">
+            <span class="hero-label font-vt text-cyan blink">► IFSertãoPE · Floresta, PE</span>
+            <h1 class="hero-title">DataSertão</h1>
+            <p class="hero-subtitle font-vt text-muted">Transformando dados em decisões. Do sertão para o mundo.</p>
+            <div class="hero-actions">
+                <a href="#cronograma" class="btn btn-primary">Explorar Jornada</a>
+                <a href="#sobre" class="btn btn-outline">Conhecer o Projeto</a>
+            </div>
+        </div>
         
-        <!-- Safe Orange Glow Background -->
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#E07B1C]/20 via-[#050505]/80 to-[#050505] z-0"></div>
+        <!-- Paisagem pixel art SVG -->
+        <div class="hero-bg">
+            <svg width="100%" height="100%" viewBox="0 0 1000 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="image-rendering: pixelated;">
+                <!-- Dunas -->
+                <path d="M0 300 L0 250 L100 240 L200 250 L300 220 L400 260 L500 230 L600 270 L700 210 L800 240 L900 200 L1000 250 L1000 300 Z" fill="var(--c-brown)" opacity="0.3"/>
+                <path d="M0 300 L0 270 L150 260 L250 280 L350 240 L450 270 L550 250 L650 290 L750 240 L850 260 L950 220 L1000 260 L1000 300 Z" fill="var(--c-brown-dark)" opacity="0.6"/>
+                
+                <!-- Sol -->
+                <rect x="750" y="80" width="60" height="60" fill="var(--c-amber)"/>
+                <rect x="740" y="90" width="80" height="40" fill="var(--c-amber)"/>
+                <rect x="760" y="70" width="40" height="80" fill="var(--c-amber)"/>
+                
+                <!-- Mandacaru esquerdo -->
+                <g transform="translate(150, 180) scale(1.5)" fill="var(--c-green-dark)">
+                    <rect x="10" y="0" width="10" height="60"/>
+                    <rect x="0" y="20" width="10" height="10"/>
+                    <rect x="0" y="10" width="5" height="15"/>
+                    <rect x="20" y="30" width="15" height="10"/>
+                    <rect x="30" y="15" width="5" height="20"/>
+                </g>
 
-        <div class="relative z-10 flex flex-col items-center">
-            <!-- Logo -->
-            <div class="text-3xl font-bold tracking-tighter font-serif flex flex-col items-center gap-2 mb-8">
-                <iconify-icon icon="lucide:brain-circuit" class="text-[#E07B1C] text-5xl mb-2 animate-pulse"></iconify-icon>
-                <span class="text-4xl md:text-5xl font-bold tracking-tighter font-serif text-white">Data<span class="text-[#E07B1C]">Sertão</span></span>
-            </div>
-            
-            <!-- Loading Indicator -->
-            <div class="w-56 h-1 bg-white/10 rounded-full overflow-hidden relative mb-3">
-                <div id="preloader-progress" class="absolute top-0 left-0 h-full bg-[#E07B1C] w-0 shadow-[0_0_10px_#E07B1C]"></div>
-            </div>
-            <span class="text-[10px] uppercase tracking-[0.4em] text-white/50 font-medium" id="preloader-percentage">0%</span>
+                <!-- Mandacaru direito -->
+                <g transform="translate(850, 200) scale(1.2)" fill="var(--c-green)">
+                    <rect x="10" y="0" width="10" height="50"/>
+                    <rect x="0" y="15" width="10" height="10"/>
+                    <rect x="20" y="25" width="10" height="10"/>
+                    <rect x="25" y="10" width="5" height="20"/>
+                </g>
+
+                <!-- Scatter plot points (Red) & Regression line (Amber) flutuando no ceu -->
+                <path d="M 200 150 L 700 50" stroke="var(--c-amber)" stroke-width="2" stroke-dasharray="10, 5"/>
+                <rect x="250" y="120" width="4" height="4" fill="var(--c-red-data)"/>
+                <rect x="300" y="140" width="4" height="4" fill="var(--c-red-data)"/>
+                <rect x="350" y="100" width="4" height="4" fill="var(--c-red-data)"/>
+                <rect x="420" y="110" width="4" height="4" fill="var(--c-red-data)"/>
+                <rect x="480" y="80" width="4" height="4" fill="var(--c-red-data)"/>
+                <rect x="550" y="90" width="4" height="4" fill="var(--c-red-data)"/>
+                <rect x="620" y="40" width="4" height="4" fill="var(--c-red-data)"/>
+                <rect x="680" y="70" width="4" height="4" fill="var(--c-red-data)"/>
+            </svg>
         </div>
-    </div>
-    <div class="min-h-screen bg-[#0A0A0A] selection:bg-[#E07B1C] selection:text-black relative">
-        <!-- Background  -->
-        <div class="fixed inset-0 pointer-events-none z-0">
-            <div class="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] bg-[#E07B1C]/[0.04] rounded-full blur-[150px]"></div>
-            <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-[#1B8B3D]/[0.04] rounded-full blur-[150px]"></div>
-            <div class="absolute top-[40%] left-[50%] w-[30vw] h-[30vw] bg-[#E07B1C]/[0.02] rounded-full blur-[120px]"></div>
+    </header>
+
+    <!-- 3. O MOVIMENTO -->
+    <section id="sobre" class="container">
+        <h2 class="font-press fade-up">O Movimento</h2>
+        <div class="sobre-grid fade-up">
+            <div class="sobre-text">
+                <p>O DataSertão rompe a barreira da concentração tecnológica nos grandes centros. Capacitamos estudantes de TI com um curso prático de Machine Learning focado em modelos aplicáveis à realidade local do Sertão.</p>
+                <p>Formando do desenvolvedor básico ao investigador de dados, criamos um Ecossistema de Permanência. Fixamos a inteligência qualificada no interior resolvendo problemas de recursos hídricos, agronegócio e desenvolvimento social.</p>
+                <div class="tags">
+                    <span class="badge">Justiça Digital</span>
+                    <span class="badge">Eficiência</span>
+                </div>
+            </div>
+            <div class="sobre-stats">
+                <div class="stat-item">
+                    <span class="stat-num">15+</span>
+                    <span class="stat-label">alunos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">02</span>
+                    <span class="stat-label">protótipos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">05</span>
+                    <span class="stat-label">meses</span>
+                </div>
+            </div>
         </div>
-        <!-- Global Noise Overlay -->
-        <div class="noise-overlay"></div>
+    </section>
 
-        <!-- Navigation -->
-        <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] py-8">
-            <div id="nav-inner" class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                <a href="#" id="nav-logo-link" class="text-2xl font-bold tracking-tighter font-serif flex items-center gap-2">
-                    <iconify-icon icon="lucide:brain-circuit" class="text-[#E07B1C] text-3xl"></iconify-icon>
-                    Data<span class="text-[#E07B1C]">Sertão</span>
-                </a>
-                
-                <div class="hidden lg:flex items-center space-x-6 xl:space-x-10">
-                    <a href="#sobre" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Sobre o Projeto</a>
-                    <a href="#pilares" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Pilares</a>
-                    <a href="#jornada" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Cronograma</a>
-                    <a href="#equipe" class="text-[10px] uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors">Equipe</a>
-                </div>
-
-                <a href="#initiate" id="nav-cta-link" class="inline-flex items-center justify-center px-8 py-3 rounded-full text-xs font-semibold uppercase tracking-widest bg-white text-black hover:scale-105 transition-all duration-300">
-                    Inscreva-se
-                </a>
-            </div>
-        </nav>
-
-        <!-- Hero Section -->
-        <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-32 pb-20 bg-[#0A0A0A]">
-            <div class="max-w-7xl mx-auto px-8 w-full relative z-20">
-                <div class="grid lg:grid-cols-12 gap-12 items-center">
-                    <!-- Left: Hero Content -->
-                    <div id="hero-content-wrapper" class="lg:col-span-6 flex flex-col items-start text-left transition-transform duration-700 ease-out">
-                        <div class="reveal mb-2">
-                            <span class="text-[10px] uppercase tracking-[0.5em] text-[#E07B1C]/80 font-semibold">IFSertãoPE -  Campus Floresta</span>
-                        </div>
-                        
-                        <div class="reveal" style="transition-delay: 200ms;">
-                            <h1 class="text-6xl md:text-8xl lg:text-[7.5rem] font-medium leading-[1] tracking-tighter mb-8 text-white font-serif italic text-glow-subtle">
-                                Data<span class="text-[#E07B1C]">Sertão</span>:<span class="not-italic text-white/90"></span><br />
-                                <span id="typewriter-text" class="text-white/80 font-light min-h-[1.5em] inline-block"></span>
-                            </h1>
-                        </div>
-                        
-                        <div class="reveal" style="transition-delay: 400ms;">
-                            <p class="text-lg md:text-xl text-white/40 max-w-xl mb-16 font-light tracking-wide leading-relaxed">
-                                Transformando dados em decisões. Do sertão para o mundo.
-                            </p>
-                        </div>
-
-                        <div class="reveal flex flex-wrap items-center gap-6" style="transition-delay: 600ms;">
-                            <a href="#sobre" id="hero-enter-btn" class="group relative inline-flex items-center gap-4 border border-white/20 bg-white/5 backdrop-blur-sm px-10 py-5 rounded-full text-xs font-bold uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all duration-500">
-                                Sobre o Projeto
-                                <iconify-icon icon="lucide:arrow-right" class="text-lg transition-transform group-hover:translate-x-1"></iconify-icon>
-                            </a>
-                            <a href="#initiate" id="hero-cta-btn" class="group relative inline-flex items-center gap-4 border border-[#E07B1C] bg-[#E07B1C] text-black px-10 py-5 rounded-full text-xs font-bold uppercase tracking-[0.3em] hover:bg-[#E07B1C]/90 hover:scale-105 shadow-[0_0_20px_rgba(224,123,28,0.2)] transition-all duration-500">
-                                Inscreva-se
-                                <iconify-icon icon="lucide:arrow-right" class="text-lg transition-transform group-hover:translate-x-1"></iconify-icon>
-                            </a>
-                        </div>
-
-                        <div class="reveal mt-20" style="transition-delay: 800ms;">
-                            <div class="flex items-center gap-8 text-[10px] text-white/20 uppercase tracking-[0.4em] font-medium">
-                            <span class="w-px h-4 bg-white/10"></span>
-                            <span>Floresta - Pernambuco, BRASIL</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Floating Elements Wrapper -->
-                    <div class="lg:col-span-6 relative h-[600px] hidden lg:block">
-                        <!-- Spline Interactive 3D Robot -->
-                        <div class="absolute inset-0 z-20 w-full h-full flex items-center justify-center">
-                            <spline-viewer url="https://prod.spline.design/FXrwSPA966n8WjUU/scene.splinecode" style="width: 100%; height: 100%;"></spline-viewer>
-                        </div>
-                        <!-- Atmosphere Glow -->
-                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45vw] h-[45vw] bg-gradient-radial from-[#E07B1C]/20 to-transparent blur-[150px] pointer-events-none"></div>
-                        <div class="absolute top-[30%] left-[20%] w-[25vw] h-[25vw] bg-gradient-radial from-[#1B8B3D]/10 to-transparent blur-[100px] pointer-events-none"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. O Movimento (Justificativa) -->
-        <section id="sobre" class="py-32 bg-[#111111] relative z-10 border-t border-white/5">
-            <div class="max-w-7xl mx-auto px-8">
-                <div class="reveal mb-20 text-center md:text-left flex flex-col md:flex-row md:items-end justify-between gap-8">
-                    <div>
-                        <h2 class="text-xs uppercase tracking-[0.4em] text-[#E07B1C] mb-4 flex items-center gap-2">
-                            <iconify-icon icon="solar:cpu-bold-duotone" class="text-xl"></iconify-icon> O Movimento
-                        </h2>
-                        <h3 class="text-4xl md:text-6xl font-serif text-white/90 leading-[1.1]">
-                            Justiça Tecnológica no <br/><span class="italic font-light">Semiárido Pernambucano.</span>
-                        </h3>
-                    </div>
-                    <div class="hidden md:block">
-                        <iconify-icon icon="carbon:machine-learning-model" class="text-[120px] text-white/5 rotate-slow"></iconify-icon>
-                    </div>
-                </div>
-                
-                <div class="grid lg:grid-cols-2 gap-16 items-start">
-                    <div class="reveal">
-                        <p class="text-xl text-white/60 font-light leading-relaxed mb-6">
-                            O <strong>DataSertão</strong> rompe a barreira da concentração tecnológica nos grandes centros. Capacitamos estudantes de TI com um curso prático de Machine Learning focado em modelos aplicáveis à realidade local do Sertão.
-                        </p>
-                        <p class="text-lg text-white/40 font-light leading-relaxed">
-                            Formando do desenvolvedor básico ao investigador de dados, criamos um <strong>Ecossistema de Permanência</strong>. Fixamos a inteligência qualificada no interior resolvendo problemas de recursos hídricos, agronegócio e desenvolvimento social.
-                        </p>
-                    </div>
-                    
-                    <div class="grid sm:grid-cols-2 gap-6 reveal" style="transition-delay: 200ms;">
-                        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
-                            <iconify-icon icon="lucide:scale" class="text-3xl text-[#E07B1C] mb-4"></iconify-icon>
-                            <h4 class="text-white font-bold mb-2">Justiça Digital</h4>
-                            <p class="text-sm text-white/40 leading-relaxed">Democratizamos o acesso ao Machine Learning de alto nível no IFSertãoPE.</p>
-                        </div>
-                        <div class="bg-white/5 border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition-colors">
-                            <iconify-icon icon="lucide:zap" class="text-3xl text-[#1B8B3D] mb-4"></iconify-icon>
-                            <h4 class="text-white font-bold mb-2">Eficiência</h4>
-                            <p class="text-sm text-white/40 leading-relaxed">Altíssimo custo-benefício usando infraestrutura local, Python e Google Colab.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Pilares da Formação -->
-        <section id="pilares" class="py-32 bg-[#050505] relative z-10">
-            <div class="max-w-7xl mx-auto px-8 relative">
-                <div class="reveal mb-24 text-center">
-                    <h2 class="text-xs uppercase tracking-[0.4em] text-[#1B8B3D] mb-4">Fundamentação</h2>
-                    <h3 class="text-5xl md:text-7xl font-serif text-white/90">
-                        Nossos <span class="italic font-light">Pilares</span>
-                    </h3>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-8 tilt-container">
-                    <!-- Pillar 1 -->
-                    <div class="tilt-card reveal parallax-card-up bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-[#E07B1C]/30 transition-colors">
-                        <iconify-icon icon="lucide:file-code-2" class="text-5xl mb-8 text-white/80"></iconify-icon>
-                        <h4 class="text-2xl font-serif text-white mb-4">Ecossistema Python</h4>
-                        <p class="text-white/40 leading-relaxed font-light">
-                            A base da computação científica. Manipulação eficiente de grandes volumes de dados usando Pandas e NumPy no Google Colab.
-                        </p>
-                    </div>
-                    <!-- Pillar 2 -->
-                    <div class="tilt-card reveal bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-[#1B8B3D]/30 transition-colors" style="transition-delay: 200ms;">
-                        <iconify-icon icon="lucide:brain-circuit" class="text-5xl text-[#1B8B3D] mb-8"></iconify-icon>
-                        <h4 class="text-2xl font-serif text-white mb-4">Machine Learning</h4>
-                        <p class="text-white/40 leading-relaxed font-light">
-                            Aprendizado Supervisionado. Domínio em modelos clássicos e robustos como Regressão Linear, Logística e KNN.
-                        </p>
-                    </div>
-                    <!-- Pillar 3 -->
-                    <div class="tilt-card reveal parallax-card-down bg-gradient-to-b from-[#111111] to-[#0A0A0A] border border-white/5 rounded-[3rem] p-10 hover:border-white/30 transition-colors" style="transition-delay: 400ms;">
-                        <iconify-icon icon="lucide:network" class="text-5xl text-[#E07B1C] mb-8"></iconify-icon>
-                        <h4 class="text-2xl font-serif text-white mb-4">PBL e Extensão</h4>
-                        <p class="text-white/40 leading-relaxed font-light">
-                            Aprendizagem Baseada em Problemas. Utilização da "zona de desenvolvimento proximal" da comunidade local para inovação.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. A Jornada e Local -->
-        <section id="jornada" class="py-32 bg-[#120E0A] border-y border-[#E07B1C]/10 relative z-10 overflow-hidden">
-            <!-- Subtle background mesh -->
-            <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(#E07B1C 1px, transparent 1px); background-size: 40px 40px;"></div>
+    <!-- 4. PILARES -->
+    <section id="pilares" class="container">
+        <h2 class="font-press fade-up">Pilares</h2>
+        <div class="pilares-grid fade-up">
             
-            <div class="max-w-7xl mx-auto px-8 relative z-20">
-                <div class="grid lg:grid-cols-12 gap-16">
-                    <div class="lg:col-span-5 reveal">
-                        <h2 class="text-xs uppercase tracking-[0.4em] text-[#E07B1C] mb-4">Cronograma 2026</h2>
-                        <h3 class="text-4xl md:text-6xl font-serif text-white/90 leading-[1.1] mb-10">
-                            A Jornada <br/><span class="italic font-light">Evolutiva.</span>
-                        </h3>
+            <div class="card">
+                <div class="card-pixel"></div>
+                <div class="card-icon">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cobra Python pixel -->
+                        <rect x="2" y="2" width="6" height="6" fill="var(--c-cyan)"/>
+                        <rect x="4" y="3" width="1" height="1" fill="#000"/>
+                        <rect x="8" y="8" width="6" height="6" fill="var(--c-orange)"/>
+                        <rect x="11" y="12" width="1" height="1" fill="#000"/>
+                        <rect x="4" y="8" width="4" height="2" fill="var(--c-cyan)"/>
+                        <rect x="8" y="6" width="4" height="2" fill="var(--c-orange)"/>
+                    </svg>
+                </div>
+                <h3 class="font-press card-title">Ecossistema Python</h3>
+                <p class="card-body text-muted">A base da computação científica. Manipulação eficiente de grandes volumes de dados usando Pandas e NumPy no Google Colab.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-pixel"></div>
+                <div class="card-icon">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Neuronio / ML pixel -->
+                        <rect x="7" y="2" width="2" height="2" fill="var(--c-cyan)"/>
+                        <rect x="3" y="7" width="2" height="2" fill="var(--c-cyan)"/>
+                        <rect x="11" y="7" width="2" height="2" fill="var(--c-cyan)"/>
+                        <rect x="7" y="12" width="2" height="2" fill="var(--c-cyan)"/>
                         
-                        <!-- Local Box -->
-                        <div class="bg-gradient-to-br from-[#1A1510] to-[#0D0A07] border border-[#E07B1C]/20 rounded-3xl p-8 mb-10 shadow-2xl">
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-10 h-10 rounded-full bg-[#E07B1C]/10 flex items-center justify-center">
-                                    <iconify-icon icon="lucide:map-pin" class="text-xl text-[#E07B1C]"></iconify-icon>
-                                </div>
-                                <h4 class="text-lg font-bold text-white">Local da Imersão</h4>
-                            </div>
-                            <p class="text-white/50 text-sm leading-relaxed mb-4">
-                                Toda a infraestrutura, laboratórios computacionais e encontros presenciais acontecem no hub tecnológico do nosso campus.
-                            </p>
-                            <div class="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white/80 bg-white/5">
-                                <iconify-icon icon="lucide:school" class="text-white/40"></iconify-icon>
-                                IFSertãoPE
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7">
-                        <div class="space-y-8">
-                            <!-- Timeline items -->
-                            <div class="reveal flex gap-6 group">
-                                <div class="flex flex-col items-center">
-                                    <div class="w-12 h-12 rounded-full border border-[#E07B1C] flex items-center justify-center text-xs font-bold text-[#E07B1C] bg-black group-hover:bg-[#E07B1C] group-hover:text-black transition-colors">05</div>
-                                    <div class="w-px h-full bg-white/10 mt-4 group-hover:bg-[#E07B1C]/50 transition-colors"></div>
-                                </div>
-                                <div class="pb-8">
-                                    <span class="text-[#E07B1C] text-sm font-bold tracking-widest uppercase">Maio 2026</span>
-                                    <h4 class="text-2xl font-serif text-white mt-2 mb-2">Mobilização e Seleção</h4>
-                                    <p class="text-white/40 leading-relaxed font-light">Captação ativa via Marketing de Conteúdo e seleção criteriosa garantindo justiça social e base lógica.</p>
-                                </div>
-                            </div>
-
-                            <div class="reveal flex gap-6 group" style="transition-delay: 100ms;">
-                                <div class="flex flex-col items-center">
-                                    <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-xs font-bold text-white/50 bg-black group-hover:border-white transition-colors">06</div>
-                                    <div class="w-px h-full bg-white/10 mt-4"></div>
-                                </div>
-                                <div class="pb-8">
-                                    <span class="text-white/50 text-sm font-bold tracking-widest uppercase">Junho 2026</span>
-                                    <h4 class="text-2xl font-serif text-white mt-2 mb-2">Fundamentos de Dados</h4>
-                                    <p class="text-white/40 leading-relaxed font-light">Live Coding com Pandas e NumPy. Práticas de análise exploratória e metodologias ativas com Colab.</p>
-                                </div>
-                            </div>
-
-                            <div class="reveal flex gap-6 group" style="transition-delay: 200ms;">
-                                <div class="flex flex-col items-center">
-                                    <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-xs font-bold text-white/50 bg-black group-hover:border-white transition-colors">07</div>
-                                    <div class="w-px h-full bg-white/10 mt-4"></div>
-                                </div>
-                                <div class="pb-8">
-                                    <span class="text-white/50 text-sm font-bold tracking-widest uppercase">Julho 2026</span>
-                                    <h4 class="text-2xl font-serif text-white mt-2 mb-2">Modelagem Preditiva</h4>
-                                    <p class="text-white/40 leading-relaxed font-light">Foco na implementação de Regressão Linear, Logística e KNN. Avaliação de performance das predições.</p>
-                                </div>
-                            </div>
-                            
-                            <div class="reveal flex gap-6 group" style="transition-delay: 300ms;">
-                                <div class="flex flex-col items-center">
-                                    <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-xs font-bold text-white/50 bg-black group-hover:border-white transition-colors">08</div>
-                                    <div class="w-px h-full bg-white/10 mt-4"></div>
-                                </div>
-                                <div class="pb-8">
-                                    <span class="text-white/50 text-sm font-bold tracking-widest uppercase">Agosto 2026</span>
-                                    <h4 class="text-2xl font-serif text-white mt-2 mb-2">Consolidação e Prototipagem</h4>
-                                    <p class="text-white/40 leading-relaxed font-light">Mentoria intensiva e Sprints de código. Equipes constroem soluções autônomas para gargalos ecológicos e de mercado no sertão.</p>
-                                </div>
-                            </div>
-                            
-                            <div class="reveal flex gap-6 group" style="transition-delay: 400ms;">
-                                <div class="flex flex-col items-center">
-                                    <div class="w-12 h-12 rounded-full border border-[#1B8B3D] flex items-center justify-center text-xs font-bold text-[#1B8B3D] bg-black group-hover:bg-[#1B8B3D] group-hover:text-black transition-colors">09</div>
-                                </div>
-                                <div>
-                                    <span class="text-[#1B8B3D] text-sm font-bold tracking-widest uppercase">Set/Out 2026</span>
-                                    <h4 class="text-2xl font-serif text-white mt-2 mb-2">Socialização & Pesquisa</h4>
-                                    <p class="text-white/40 leading-relaxed font-light">Seminário Interno DataSertão, criação do Hub Open Source no GitHub e consolidação oficial do Grupo de Pesquisa em Dados (PIBIC).</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                        <rect x="5" y="4" width="2" height="2" fill="var(--c-text-muted)"/>
+                        <rect x="9" y="4" width="2" height="2" fill="var(--c-text-muted)"/>
+                        <rect x="5" y="10" width="2" height="2" fill="var(--c-text-muted)"/>
+                        <rect x="9" y="10" width="2" height="2" fill="var(--c-text-muted)"/>
+                        
+                        <rect x="7" y="7" width="2" height="2" fill="var(--c-orange)"/>
+                        <rect x="6" y="8" width="4" height="1" fill="var(--c-orange)"/>
+                    </svg>
                 </div>
+                <h3 class="font-press card-title">Machine Learning</h3>
+                <p class="card-body text-muted">Aprendizado Supervisionado. Domínio em modelos clássicos e robustos como Regressão Linear, Logística e KNN.</p>
             </div>
-        </section>
 
-        <!-- 5. A Equipe -->
-        <section id="equipe" class="py-32 bg-[#080B09] border-y border-[#1B8B3D]/10 relative z-10">
-            <div class="max-w-7xl mx-auto px-8 relative">
-                <div class="reveal mb-24 text-center">
-                    <h2 class="text-xs uppercase tracking-[0.4em] text-[#1B8B3D] mb-4">Liderança</h2>
-                    <h3 class="text-5xl md:text-6xl font-serif text-white/90">
-                        Quem faz <span class="italic font-light">acontecer:</span>
-                    </h3>
+            <div class="card">
+                <div class="card-pixel"></div>
+                <div class="card-icon">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Engrenagem PBL pixel -->
+                        <rect x="6" y="2" width="4" height="12" fill="var(--c-gold)"/>
+                        <rect x="2" y="6" width="12" height="4" fill="var(--c-gold)"/>
+                        <rect x="4" y="4" width="8" height="8" fill="var(--c-gold)"/>
+                        <rect x="6" y="6" width="4" height="4" fill="var(--c-bg-2)"/>
+                    </svg>
                 </div>
-
-                <div class="flex flex-col md:flex-row justify-center gap-8 lg:gap-16 items-center tilt-container">
-                    <!-- Professor -->
-                    <div class="tilt-card reveal w-full max-w-sm bg-[#0C120E] border border-[#1B8B3D]/20 rounded-[3rem] p-10 text-center hover:-translate-y-2 transition-transform duration-500 shadow-2xl relative shadow-[#1B8B3D]/5">
-                        <div class="w-32 h-32 mx-auto rounded-full bg-black mb-6 flex items-center justify-center border-4 border-[#1B8B3D]/30 overflow-hidden relative group">
-                            <!-- Placeholder para importar a foto: insira o caminho correto no atributo src -->
-                            <img src="img/foto-professor.jpg" alt="Professor" class="w-full h-full object-cover absolute inset-0 z-10 transition-transform duration-500 group-hover:scale-110" onerror="this.style.opacity='0'">
-                            <iconify-icon icon="lucide:user" class="text-4xl text-white/30 absolute z-0"></iconify-icon>
-                        </div>
-                        <h4 class="text-3xl font-serif text-white mb-2">Professor João</h4>
-                        <span class="text-[#1B8B3D] text-[10px] font-bold uppercase tracking-[0.3em] block mb-6">Orientador do Projeto</span>
-                        <p class="text-sm text-white/40 font-light leading-relaxed">Responsável pelas aulas de Live Coding, teoria dos algoritmos e estruturação técnica do Núcleo de Pesquisa.</p>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row gap-8">
-                        <!-- Monitor 1 -->
-                        <div class="tilt-card reveal bg-[#111111] border border-white/5 rounded-3xl p-8 text-center hover:-translate-y-2 transition-transform duration-500 w-full sm:w-64" style="transition-delay: 100ms;">
-                            <div class="w-20 h-20 mx-auto rounded-full bg-white/5 mb-4 flex items-center justify-center border border-white/10 overflow-hidden relative group">
-                                <!-- Placeholder para importar a foto: insira o caminho correto no atributo src -->
-                                <img src="img/foto-giselle.jpg" alt="Monitora" class="w-full h-full object-cover absolute inset-0 z-10 transition-transform duration-500 group-hover:scale-110" onerror="this.style.opacity='0'">
-                                <iconify-icon icon="lucide:user" class="text-2xl text-white/30 absolute z-0"></iconify-icon>
-                            </div>
-                            <h4 class="text-xl font-serif text-white mb-1">Giselle Souza</h4>
-                            <span class="text-white/30 text-[10px] font-bold uppercase tracking-widest block mb-4">Apoio Tecnológico</span>
-                            <p class="text-xs text-white/40 leading-relaxed font-light">Mentoria aos discentes e auxílio nos laboratórios.</p>
-                        </div>
-                        <!-- Monitor 2 -->
-                        <div class="tilt-card reveal bg-[#111111] border border-white/5 rounded-3xl p-8 text-center hover:-translate-y-2 transition-transform duration-500 w-full sm:w-64" style="transition-delay: 200ms;">
-                            <div class="w-20 h-20 mx-auto rounded-full bg-white/5 mb-4 flex items-center justify-center border border-white/10 overflow-hidden relative group">
-                                <!-- Placeholder para importar a foto: insira o caminho correto no atributo src -->
-                                <img src="img/foto-victor.jpg" alt="Monitor" class="w-full h-full object-cover absolute inset-0 z-10 transition-transform duration-500 group-hover:scale-110" onerror="this.style.opacity='0'">
-                                <iconify-icon icon="lucide:user" class="text-2xl text-white/30 absolute z-0"></iconify-icon>
-                            </div>
-                            <h4 class="text-xl font-serif text-white mb-1">Victor Kauê</h4>
-                            <span class="text-white/30 text-[10px] font-bold uppercase tracking-widest block mb-4">Apoio Tecnológico</span>
-                            <p class="text-xs text-white/40 leading-relaxed font-light">Mentoria aos discentes e auxílio nos laboratórios.</p>
-                        </div>
-                    </div>
-                </div>
+                <h3 class="font-press card-title">PBL e Extensão</h3>
+                <p class="card-body text-muted">Aprendizagem Baseada em Problemas. Utilização da "zona de desenvolvimento proximal" da comunidade local para inovação.</p>
             </div>
-        </section>
 
-        <!-- 6. Resultados -->
-        <section id="resultados" class="py-32 bg-[#111111] relative z-10">
-            <div class="max-w-7xl mx-auto px-8 border border-white/5 rounded-[4rem] bg-gradient-to-b from-[#1A1A1A] to-[#0A0A0A] p-12 md:p-20 overflow-hidden relative shadow-2xl">
-                <!-- BG icon -->
-                <iconify-icon icon="lucide:crosshair" class="absolute -right-20 -top-20 text-[300px] text-white/[0.02] rotate-12 pointer-events-none"></iconify-icon>
-                
-                <div class="reveal text-center max-w-3xl mx-auto mb-20 relative z-10">
-                    <h2 class="text-xs uppercase tracking-[0.4em] text-white/40 mb-4">Output</h2>
-                    <h3 class="text-4xl md:text-5xl font-serif text-white/90">
-                        O que entregaremos à <span class="italic font-light">sociedade.</span>
-                    </h3>
-                </div>
+        </div>
+    </section>
 
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 relative z-10">
-                    <div class="reveal text-center relative group">
-                        <div class="text-6xl font-serif text-white mb-6 group-hover:-translate-y-2 transition-transform duration-500">15+</div>
-                        <h4 class="text-sm font-bold uppercase tracking-widest text-[#E07B1C] mb-3">Alunos Certificados</h4>
-                        <p class="text-xs text-white/40 leading-relaxed font-light">Domínio prático em lógica de dados avançada e modelos de ML clássicos.</p>
-                    </div>
-                    <div class="reveal text-center relative group" style="transition-delay: 100ms;">
-                        <div class="text-6xl font-serif text-white mb-6 group-hover:-translate-y-2 transition-transform duration-500">02</div>
-                        <h4 class="text-sm font-bold uppercase tracking-widest text-[#1B8B3D] mb-3">Protótipos Regionais</h4>
-                        <p class="text-xs text-white/40 leading-relaxed font-light">Modelos rodando para problemas do agronegócio, comércio ou clima do Sertão.</p>
-                    </div>
-                    <div class="reveal text-center relative group" style="transition-delay: 200ms;">
-                        <div class="text-[3.5rem] text-white mb-6 group-hover:-translate-y-2 transition-transform duration-500"><iconify-icon icon="lucide:folder-git-2"></iconify-icon></div>
-                        <h4 class="text-sm font-bold uppercase tracking-widest text-white/80 mb-3">Hub DataSertão</h4>
-                        <p class="text-xs text-white/40 leading-relaxed font-light">Repositório profissional público no GitHub gerando portfólio para os alunos.</p>
-                    </div>
-                    <div class="reveal text-center relative group" style="transition-delay: 300ms;">
-                        <div class="text-[3.5rem] text-white mb-6 group-hover:-translate-y-2 transition-transform duration-500"><iconify-icon icon="lucide:flask-conical"></iconify-icon></div>
-                        <h4 class="text-sm font-bold uppercase tracking-widest text-white/80 mb-3">Grupo de Pesquisa</h4>
-                        <p class="text-xs text-white/40 leading-relaxed font-light">Cultura de iniciação científica para o futuro com projetos alocados no PIBIC/PIBITI.</p>
-                    </div>
-                </div>
+    <!-- 5. CRONOGRAMA -->
+    <section id="cronograma" class="container">
+        <h2 class="font-press fade-up">Cronograma</h2>
+        
+        <div class="progress-container fade-up">
+            <div class="progress-header">
+                <span>JORNADA 2026</span>
+                <span id="progress-text" class="text-gold">0%</span>
             </div>
-        </section>
-
-        <!-- 7. Apoio e Parceiros -->
-        <section id="apoio" class="py-24 bg-[#0A0A0A] relative z-10">
-            <div class="max-w-7xl mx-auto px-8 relative">
-                <div class="reveal text-center mb-16">
-                    <h2 class="text-xs uppercase tracking-[0.4em] text-[#E07B1C] mb-4">Apoio Institucional</h2>
-                    <h3 class="text-4xl md:text-5xl font-serif text-white/90">
-                        Nossos <span class="italic font-light">Parceiros</span>
-                    </h3>
-                </div>
-
-                <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-80 hover:opacity-100 transition-opacity duration-500">
-                    <!-- Placeholder Logo Instituto Federal -->
-                    <div class="reveal flex flex-col items-center gap-4 group">
-                        <div class="w-32 h-32 bg-[#111111] border border-white/5 rounded-[2rem] flex items-center justify-center p-6 relative overflow-hidden transition-transform duration-300 hover:-translate-y-2">
-                            <!-- Importe a logo do Instituto aqui (no atributo src) -->
-                            <img src="img/logo-if.png" alt="Instituto Federal" class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300 absolute inset-0 p-6 z-10" onerror="this.style.opacity='0'">
-                            <iconify-icon icon="lucide:building-2" class="text-5xl text-white/10 absolute z-0"></iconify-icon>
-                        </div>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-white/50 font-bold group-hover:text-white transition-colors">Instituto Federal</span>
-                    </div>
-
-                    <!-- Placeholder Logo Setor de Extensão -->
-                    <div class="reveal flex flex-col items-center gap-4 group" style="transition-delay: 100ms;">
-                        <div class="w-32 h-32 bg-[#111111] border border-white/5 rounded-[2rem] flex items-center justify-center p-6 relative overflow-hidden transition-transform duration-300 hover:-translate-y-2">
-                            <!-- Importe a logo do Setor de Extensão aqui (no atributo src) -->
-                            <img src="img/logo-extensao.png" alt="Setor de Extensão" class="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300 absolute inset-0 p-6 z-10" onerror="this.style.opacity='0'">
-                            <iconify-icon icon="lucide:network" class="text-5xl text-white/10 absolute z-0"></iconify-icon>
-                        </div>
-                        <span class="text-[10px] sm:text-xs uppercase tracking-widest text-[#1B8B3D]/70 font-bold group-hover:text-[#1B8B3D] transition-colors">Setor de Extensão</span>
-                    </div>
-                </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar"></div>
             </div>
-        </section>
+        </div>
 
-        <!-- 8. Call to Action -->
-        <section id="initiate" class="py-40 relative bg-[#030303] overflow-hidden border-y border-[#E07B1C]/10">
-            <!-- Glow effects -->
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] bg-gradient-radial from-[#E07B1C]/15 to-transparent blur-[150px] pointer-events-none"></div>
-            <div class="absolute bottom-0 right-0 w-[40vw] h-[40vw] bg-gradient-radial from-[#1B8B3D]/10 to-transparent blur-[120px] pointer-events-none"></div>
+        <div class="timeline fade-up">
             
-            <!-- Subtle Dot Mesh -->
-            <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(white 1px, transparent 1px); background-size: 30px 30px;"></div>
+            <div class="timeline-item">
+                <span class="timeline-month font-press">Maio 2026</span>
+                <h3 class="timeline-title font-vt">Mobilização e Seleção</h3>
+                <p class="text-muted">Captação via marketing de conteúdo</p>
+            </div>
 
-            <div class="max-w-4xl mx-auto px-8 text-center relative z-20">
-                <div class="reveal">
-                    <h2 class="text-5xl md:text-8xl font-serif italic mb-12 text-white text-glow-subtle">
-                        Torne-se o <br /><span class="not-italic font-light">Legado.</span>
-                    </h2>
-                    <p class="text-xl text-white/40 mb-16 max-w-2xl mx-auto font-light leading-relaxed">
-                        A capacitação estratégica abrirá as portas em Maio de 2026. Prepare-se para florescer e transformar o silêncio do sertão em vanguarda de inteligência de dados.
-                    </p>
-                    <a href="#" id="final-sync-link" class="inline-flex items-center gap-6 text-sm font-bold uppercase tracking-[0.3em] text-[#E07B1C] hover:text-black hover:bg-white group border border-[#E07B1C]/30 px-10 py-5 rounded-full transition-all duration-500 bg-white/5 backdrop-blur-md">
-                        Inscreva-se na próxima turma
-                        <iconify-icon icon="lucide:move-right" class="text-xl transition-transform group-hover:translate-x-3"></iconify-icon>
-                    </a>
+            <div class="timeline-item">
+                <span class="timeline-month font-press">Junho 2026</span>
+                <h3 class="timeline-title font-vt">Fundamentos de Dados</h3>
+                <p class="text-muted">Live Coding com Pandas e NumPy</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-month font-press">Julho 2026</span>
+                <h3 class="timeline-title font-vt">Modelagem Preditiva</h3>
+                <p class="text-muted">Regressão Linear, Logística e KNN</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-month font-press">Agosto 2026</span>
+                <h3 class="timeline-title font-vt">Consolidação e Prototipagem</h3>
+                <p class="text-muted">Sprints de código</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-month font-press">Set/Out 2026</span>
+                <h3 class="timeline-title font-vt">Socialização & Pesquisa</h3>
+                <p class="text-muted">Seminário + Hub GitHub + PIBIC</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. EQUIPE -->
+    <section id="equipe" class="container">
+        <h2 class="font-press fade-up">Equipe</h2>
+        <div class="equipe-grid fade-up">
+            
+            <div class="equipe-card">
+                <div class="avatar">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="5" y="2" width="6" height="6" fill="currentColor"/>
+                        <rect x="3" y="9" width="10" height="7" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h3 class="equipe-nome font-vt">Professor João</h3>
+                <span class="equipe-cargo font-press text-cyan">Orientador do Projeto</span>
+                <p class="text-muted">Responsável pelas aulas de Live Coding, teoria dos algoritmos e estruturação técnica do Núcleo de Pesquisa.</p>
+            </div>
+
+            <div class="equipe-card">
+                <div class="avatar">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="5" y="2" width="6" height="6" fill="currentColor"/>
+                        <rect x="3" y="9" width="10" height="7" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h3 class="equipe-nome font-vt">Giselle Souza</h3>
+                <span class="equipe-cargo font-press text-cyan">Apoio Tecnológico</span>
+                <p class="text-muted">Mentoria aos discentes e auxílio nos laboratórios.</p>
+            </div>
+
+            <div class="equipe-card">
+                <div class="avatar">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="5" y="2" width="6" height="6" fill="currentColor"/>
+                        <rect x="3" y="9" width="10" height="7" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h3 class="equipe-nome font-vt">Victor Kauê</h3>
+                <span class="equipe-cargo font-press text-cyan">Apoio Tecnológico</span>
+                <p class="text-muted">Mentoria aos discentes e auxílio nos laboratórios.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. OUTPUT -->
+    <section id="output" class="container">
+        <div class="output-grid fade-up">
+            
+            <div class="output-card">
+                <div class="output-num">15+</div>
+                <div class="output-label">ALUNOS<br>CERTIFICADOS</div>
+            </div>
+
+            <div class="output-card">
+                <div class="output-num">02</div>
+                <div class="output-label">PROTÓTIPOS<br>REGIONAIS</div>
+            </div>
+
+            <div class="output-card">
+                <div class="output-num">HUB</div>
+                <div class="output-label">DATASERTÃO<br>(GITHUB)</div>
+            </div>
+
+            <div class="output-card">
+                <div class="output-num">GRP</div>
+                <div class="output-label">DE PESQUISA<br>(PIBIC)</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 8. PARCEIROS -->
+    <section id="parceiros" class="container">
+        <div class="parceiros-row fade-up">
+            <h2 class="font-press" style="margin-bottom: 0;">Parceiros & Apoio</h2>
+            <div class="parceiro-logo">IFSERTÃOPE</div>
+            <div class="parceiro-logo">CAMPUS FLORESTA</div>
+            <div class="parceiro-logo">PIBIC</div>
+        </div>
+    </section>
+
+    <!-- 9. CTA FINAL -->
+    <section id="cta">
+        <div class="cta-bg">
+             <svg width="100%" height="100%" viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="image-rendering: pixelated;">
+                <path d="M0 150 L0 100 L200 80 L400 110 L600 70 L800 100 L1000 60 L1000 150 Z" fill="var(--c-orange)" opacity="0.1"/>
+                <path d="M0 150 L0 120 L300 90 L500 130 L700 80 L900 120 L1000 90 L1000 150 Z" fill="var(--c-brown)" opacity="0.2"/>
+            </svg>
+        </div>
+        <div class="container cta-content fade-up">
+            <h2 class="font-press">"A capacitação estratégica abrirá as portas em Maio de 2026. Prepare-se para florescer e transformar o silêncio do sertão em vanguarda de inteligência de dados."</h2>
+            <a href="#inscreva-se" class="btn btn-primary" style="font-size: 24px; padding: 1rem 2rem;">Participar do Movimento</a>
+        </div>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="logo font-press footer-logo">DATA<span class="text-orange">SERTÃO</span></a>
+                    <p class="footer-desc">Projeto de ensino, extensão e pesquisa em Machine Learning do IFSertãoPE, Campus Floresta.</p>
+                </div>
+                <div>
+                    <h4 class="font-press footer-title">Navegação</h4>
+                    <ul class="footer-links font-vt" style="font-size: 18px;">
+                        <li><a href="#sobre">O Movimento</a></li>
+                        <li><a href="#pilares">Pilares e Ensino</a></li>
+                        <li><a href="#cronograma">Jornada 2026</a></li>
+                        <li><a href="#equipe">Equipe Técnica</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-press footer-title">Contato</h4>
+                    <ul class="footer-links font-vt" style="font-size: 18px;">
+                        <li><a href="#">GitHub Hub</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Portal IFSertãoPE</a></li>
+                    </ul>
                 </div>
             </div>
-        </section>
-
-        <!-- 8. Footer Profissional -->
-        <footer class="pt-24 pb-12 bg-[#050505] border-t border-white/5 relative z-10">
-            <div class="max-w-7xl mx-auto px-8">
-                <div class="grid md:grid-cols-4 gap-12 border-b border-white/5 pb-16 mb-12">
-                    <div class="md:col-span-2">
-                        <a href="#" class="text-3xl font-bold tracking-tighter font-serif flex items-center gap-2 mb-6 text-white">
-                            DataSertão<span class="text-[#E07B1C]"></span>
-                        </a>
-                        <p class="text-white/40 text-sm font-light max-w-sm leading-relaxed mb-8">
-                            Projeto de ensino, extensão e pesquisa fomentando o Machine Learning e a Ciência de Dados no coração do Semiárido Pernambucano.
-                        </p>
-                    </div>
-                    
-                    <div>
-                        <h5 class="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-6">Navegação</h5>
-                        <ul class="space-y-4 text-sm text-white/50 font-light">
-                            <li><a href="#sobre" class="hover:text-white transition-colors">O Movimento</a></li>
-                            <li><a href="#pilares" class="hover:text-white transition-colors">Fundamentos Técnicos</a></li>
-                            <li><a href="#jornada" class="hover:text-white transition-colors">Cronograma e Metas</a></li>
-                            <li><a href="#equipe" class="hover:text-white transition-colors">A Liderança</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h5 class="text-white text-[10px] font-bold uppercase tracking-[0.3em] mb-6">Contato via Redes</h5>
-                        <ul class="space-y-4 text-sm text-white/50 font-light">
-                            <li><a href="#" class="hover:text-[#E07B1C] transition-colors flex items-center gap-3"><iconify-icon icon="lucide:instagram" class="text-lg"></iconify-icon> Instagram</a></li>
-                            <li><a href="#" class="hover:text-[#E07B1C] transition-colors flex items-center gap-3"><iconify-icon icon="lucide:github" class="text-lg"></iconify-icon> GitHub (Hub DataSertão)</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] uppercase tracking-[0.2em] text-white/20 font-medium">
-                    <p>© 2026 DataSertão. Todos os direitos reservados.</p>
-                    <div class="flex gap-8">
-                        <span>Pernambuco, Brasil</span>
-                        <span>Iniciativa de Código Aberto</span>
-                    </div>
-                </div>
+            <div class="footer-bottom">
+                &copy; 2026 DataSertão. Desenvolvido no Sertão de Itaparica.
             </div>
-        </footer>
-    </div>
+        </div>
+    </footer>
 
-    <!-- Scripts -->
-    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.81/build/spline-viewer.js"></script>
-    <script src="js/main.js"></script>
+    <!-- SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Navbar Scroll Blur Effect & Active Links
+            const navbar = document.getElementById('navbar');
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            window.addEventListener('scroll', () => {
+                // Blur effect
+                if (window.scrollY > 60) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Active links
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // 2. Intersection Observer for Fade-Up Animations & Progress Bar
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            let progressAnimated = false;
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Check if it's the progress container
+                        if (entry.target.classList.contains('progress-container') && !progressAnimated) {
+                            setTimeout(() => {
+                                progressBar.style.width = '20%';
+                                // Animate text 0 to 20
+                                let count = 0;
+                                const interval = setInterval(() => {
+                                    count++;
+                                    progressText.textContent = count + '%';
+                                    if(count >= 20) clearInterval(interval);
+                                }, 75); // 20 * 75 = 1500ms (1.5s)
+                            }, 300);
+                            progressAnimated = true;
+                        }
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            // 3. Hero Stars Twinkle Generator
+            const starsContainer = document.getElementById('stars-container');
+            const numStars = 30;
+
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random position
+                const x = Math.random() * 100;
+                const y = Math.random() * 60; // Keep stars in top 60% of hero
+                
+                // Random animation delay
+                const delay = Math.random() * 3;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.animationDelay = `${delay}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        });
+    </script>
 </body>
 </html>
