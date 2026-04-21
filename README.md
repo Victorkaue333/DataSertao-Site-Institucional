@@ -14,7 +14,7 @@ Acesse o site oficial em: **[data-sertao-site-institucional.vercel.app](https://
 
 ---
 
-## 🚀 Sobre o Movimento
+## 🚀 Sobre o Movimento:
 
 O **DataSertão** rompe a barreira da concentração tecnológica nos grandes pólos. O projeto visa capacitar estudantes de TI e profissionais da região através de um curso intensivo de Machine Learning focado no ecossistema Python.
 
