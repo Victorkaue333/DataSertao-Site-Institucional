@@ -551,9 +551,60 @@
             margin-bottom: 0.2rem;
         }
 
-        .equipe-cargo {
-            font-size: 13px;
-            margin-bottom: 1rem;
+        .equipe-social {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: auto;
+            padding-top: 1.5rem;
+        }
+
+        .social-btn {
+            width: 24px;
+            height: 24px;
+            color: var(--c-text-muted);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .social-btn svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+            image-rendering: pixelated;
+        }
+
+        .social-btn:hover {
+            color: var(--c-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* Tooltip Pixel */
+        .social-btn::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            background-color: var(--c-bg-3);
+            color: #fff;
+            padding: 6px 10px;
+            font-size: 8px;
+            font-family: 'Press Start 2P', cursive;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            border: 1px solid var(--c-cyan);
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+            z-index: 100;
+        }
+
+        .social-btn:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         /* 7. OUTPUT */
