@@ -39,16 +39,28 @@ A interface foi construída com foco em **performance** e **estética moderna**,
 
 ```text
 DataSertao-Site-Institucional/
-├── css/
-│   └── styles.css        # Design System e Animações GSAP
-├── js/
-│   └── main.js           # Lógica de animação e interatividade
-├── imgs/
-│   ├── equipe/           # Fotos dos integrantes
-│   ├── logos/            # Identidade visual
-│   └── parceiros/        # Logos das instituições apoiadoras
-├── index.html            # Estrutura principal
-└── README.md             # Documentação
+├──  css
+│   └──  styles.css
+├──  doc
+│   ├──  about-project.md
+│   ├──  contexto.md
+│   └──  planejamento_landing_page.md
+├──  imgs
+│   ├──  equipe
+│   │   ├──  giselle.jpg
+│   │   └──  victor.png
+│   ├──  logos
+│   │   └──  logo.jpeg
+│   └──  parceiros
+│       ├──  if-campus-floresta.jpg
+│       └──  ifpe.png
+├──  js
+│   └──  main.js
+├──  skills
+│   ├──  brainstorming.md
+│   └──  ui-ux-pro-max.md
+├──  README.md
+└──  index.html
 ```
 
 ---
