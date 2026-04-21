@@ -26,7 +26,7 @@ O **DataSertão** rompe a barreira da concentração tecnológica nos grandes p�
 
 ---
 
-## 🛠️ Tecnologias e Design
+## 🛠️ Tecnologias e Design:
 
 A interface foi construída com foco em **performance** e **estética moderna**, utilizando uma abordagem de "Premium Dark Mode" com toques de Pixel Art regional.
 
