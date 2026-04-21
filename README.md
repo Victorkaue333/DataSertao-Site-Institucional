@@ -87,7 +87,7 @@ DataSertao-Site-Institucional/
 
 ---
 
-## 📜 Licença e Créditos
+## 📜 Licença e Créditos:
 
 Desenvolvido por **Victor Kauê** e **Giselle Novaes**.
 *Transformando dados em Justiça Tecnológica.*
@@ -96,4 +96,3 @@ Desenvolvido por **Victor Kauê** e **Giselle Novaes**.
 <p align="center">
   <b>DataSertão - IFSertãoPE Campus Floresta</b>
 </p>
-
