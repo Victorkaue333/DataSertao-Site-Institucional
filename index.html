@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DataSertão - Machine Learning no Semiárido</title>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=IBM+Plex+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
     <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
     <div class="scanlines"></div>
 
@@ -36,7 +40,8 @@
             <div class="hero-text">
                 <span class="hero-label font-vt text-cyan blink">► IFSertãoPE · Floresta, PE</span>
                 <h1 class="hero-title">O Futuro dos Dados Nasce no Sertão</h1>
-                <p class="hero-subtitle font-vt text-muted">Democratizando o acesso à Inteligência Artificial e Machine Learning no semiárido nordestino através de pesquisa e inovação.</p>
+                <p class="hero-subtitle font-vt text-muted">Democratizando o acesso à Inteligência Artificial e Machine
+                    Learning no semiárido nordestino através de pesquisa e inovação.</p>
                 <div class="hero-actions">
                     <a href="#cronograma" class="btn btn-primary">Explorar Jornada</a>
                     <a href="#sobre" class="btn btn-outline">Conhecer o Projeto</a>
@@ -46,76 +51,77 @@
                 <img src="imgs/logos/logo.jpeg" alt="Logo DataSertão" class="hero-logo-floating">
             </div>
         </div>
-        
+
         <!-- Paisagem pixel art SVG estilo Quadriculado + Elementos Nordestinos -->
         <div class="hero-bg">
-            <svg width="100%" height="100%" viewBox="0 0 1000 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="image-rendering: pixelated;">
-                
+            <svg width="100%" height="100%" viewBox="0 0 1000 300" preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg" style="image-rendering: pixelated;">
+
                 <!-- Estrela Brilhante (Céu Noturno) -->
                 <g transform="translate(850, 60)">
-                    <rect x="-5" y="-5" width="20" height="20" fill="var(--c-amber)" opacity="0.3"/>
-                    <rect x="0" y="-10" width="10" height="30" fill="var(--c-amber)"/>
-                    <rect x="-10" y="0" width="30" height="10" fill="var(--c-amber)"/>
-                    <rect x="0" y="0" width="10" height="10" fill="var(--c-gold)"/>
+                    <rect x="-5" y="-5" width="20" height="20" fill="var(--c-amber)" opacity="0.3" />
+                    <rect x="0" y="-10" width="10" height="30" fill="var(--c-amber)" />
+                    <rect x="-10" y="0" width="30" height="10" fill="var(--c-amber)" />
+                    <rect x="0" y="0" width="10" height="10" fill="var(--c-gold)" />
                 </g>
 
                 <!-- Constelação / Linha de Conexão -->
-                <path d="M 150 120 L 650 40" stroke="var(--c-amber)" stroke-width="2" stroke-dasharray="10, 10"/>
-                <rect x="148" y="118" width="4" height="4" fill="var(--c-red-data)"/>
-                <rect x="315" y="93" width="4" height="4" fill="var(--c-red-data)"/>
-                <rect x="481" y="66" width="4" height="4" fill="var(--c-red-data)"/>
-                <rect x="648" y="38" width="4" height="4" fill="var(--c-red-data)"/>
+                <path d="M 150 120 L 650 40" stroke="var(--c-amber)" stroke-width="2" stroke-dasharray="10, 10" />
+                <rect x="148" y="118" width="4" height="4" fill="var(--c-red-data)" />
+                <rect x="315" y="93" width="4" height="4" fill="var(--c-red-data)" />
+                <rect x="481" y="66" width="4" height="4" fill="var(--c-red-data)" />
+                <rect x="648" y="38" width="4" height="4" fill="var(--c-red-data)" />
 
                 <!-- Ground (Terreno Blocano / Minecraft Style) -->
                 <!-- Camada Fundo -->
-                <rect x="0" y="240" width="200" height="60" fill="var(--c-brown-dark)"/>
-                <rect x="200" y="220" width="150" height="80" fill="var(--c-brown-dark)"/>
-                <rect x="350" y="250" width="200" height="50" fill="var(--c-brown-dark)"/>
-                <rect x="550" y="210" width="250" height="90" fill="var(--c-brown-dark)"/>
-                <rect x="800" y="230" width="200" height="70" fill="var(--c-brown-dark)"/>
-                
+                <rect x="0" y="240" width="200" height="60" fill="var(--c-brown-dark)" />
+                <rect x="200" y="220" width="150" height="80" fill="var(--c-brown-dark)" />
+                <rect x="350" y="250" width="200" height="50" fill="var(--c-brown-dark)" />
+                <rect x="550" y="210" width="250" height="90" fill="var(--c-brown-dark)" />
+                <rect x="800" y="230" width="200" height="70" fill="var(--c-brown-dark)" />
+
                 <!-- Camada Frente -->
-                <rect x="0" y="260" width="150" height="40" fill="var(--c-brown)"/>
-                <rect x="150" y="270" width="250" height="30" fill="var(--c-brown)"/>
-                <rect x="400" y="240" width="150" height="60" fill="var(--c-brown)"/>
-                <rect x="550" y="260" width="250" height="40" fill="var(--c-brown)"/>
-                <rect x="800" y="250" width="200" height="50" fill="var(--c-brown)"/>
+                <rect x="0" y="260" width="150" height="40" fill="var(--c-brown)" />
+                <rect x="150" y="270" width="250" height="30" fill="var(--c-brown)" />
+                <rect x="400" y="240" width="150" height="60" fill="var(--c-brown)" />
+                <rect x="550" y="260" width="250" height="40" fill="var(--c-brown)" />
+                <rect x="800" y="250" width="200" height="50" fill="var(--c-brown)" />
 
                 <!-- Rio São Francisco (Faixa azul pixelada cortando o solo) -->
-                <rect x="0" y="285" width="1000" height="15" fill="var(--c-cyan-dim)" opacity="0.8"/>
-                <rect x="0" y="280" width="1000" height="5" fill="var(--c-cyan)" opacity="0.4"/>
+                <rect x="0" y="285" width="1000" height="15" fill="var(--c-cyan-dim)" opacity="0.8" />
+                <rect x="0" y="280" width="1000" height="5" fill="var(--c-cyan)" opacity="0.4" />
 
                 <!-- Cactos (Esquerda e Direita) -->
                 <g transform="translate(150, 160)" fill="var(--c-green-dark)">
-                    <rect x="10" y="0" width="10" height="80"/>
-                    <rect x="0" y="20" width="10" height="10"/>
-                    <rect x="0" y="30" width="5" height="20"/>
-                    <rect x="20" y="40" width="15" height="10"/>
-                    <rect x="30" y="25" width="5" height="25"/>
+                    <rect x="10" y="0" width="10" height="80" />
+                    <rect x="0" y="20" width="10" height="10" />
+                    <rect x="0" y="30" width="5" height="20" />
+                    <rect x="20" y="40" width="15" height="10" />
+                    <rect x="30" y="25" width="5" height="25" />
                 </g>
 
                 <g transform="translate(820, 150)" fill="var(--c-green)">
-                    <rect x="10" y="0" width="10" height="80"/>
-                    <rect x="0" y="30" width="10" height="10"/>
-                    <rect x="0" y="15" width="5" height="20"/>
-                    <rect x="20" y="50" width="15" height="10"/>
-                    <rect x="30" y="35" width="5" height="25"/>
+                    <rect x="10" y="0" width="10" height="80" />
+                    <rect x="0" y="30" width="10" height="10" />
+                    <rect x="0" y="15" width="5" height="20" />
+                    <rect x="20" y="50" width="15" height="10" />
+                    <rect x="30" y="35" width="5" height="25" />
                 </g>
-                
+
                 <!-- Símbolo: Chapéu de Couro (Sertanejo/Cangaceiro) -->
                 <g transform="translate(450, 230)" fill="#8B4513">
-                    <rect x="0" y="8" width="30" height="4" fill="#6B3410"/>
-                    <rect x="5" y="0" width="20" height="8"/>
+                    <rect x="0" y="8" width="30" height="4" fill="#6B3410" />
+                    <rect x="5" y="0" width="20" height="8" />
                     <!-- Estrela na testa do chapéu -->
-                    <rect x="13" y="3" width="4" height="4" fill="var(--c-gold)"/>
+                    <rect x="13" y="3" width="4" height="4" fill="var(--c-gold)" />
                 </g>
 
                 <!-- Símbolo: Referência a Cordel/Poesia (Pequeno pergaminho) -->
                 <g transform="translate(600, 245)">
-                    <rect x="0" y="0" width="15" height="20" fill="#F4E4BC"/>
-                    <rect x="2" y="3" width="11" height="2" fill="var(--c-brown-dark)"/>
-                    <rect x="2" y="8" width="8" height="2" fill="var(--c-brown-dark)"/>
-                    <rect x="2" y="13" width="11" height="2" fill="var(--c-brown-dark)"/>
+                    <rect x="0" y="0" width="15" height="20" fill="#F4E4BC" />
+                    <rect x="2" y="3" width="11" height="2" fill="var(--c-brown-dark)" />
+                    <rect x="2" y="8" width="8" height="2" fill="var(--c-brown-dark)" />
+                    <rect x="2" y="13" width="11" height="2" fill="var(--c-brown-dark)" />
                 </g>
             </svg>
         </div>
@@ -126,8 +132,12 @@
         <h2 class="font-press fade-up">O Movimento</h2>
         <div class="sobre-grid fade-up">
             <div class="sobre-text">
-                <p>O DataSertão rompe a barreira da concentração tecnológica nos grandes centros. Capacitamos estudantes de TI com um curso prático de Machine Learning focado em modelos aplicáveis à realidade local do Sertão.</p>
-                <p>Formando do desenvolvedor básico ao investigador de dados, criamos um Ecossistema de Permanência. Fixamos a inteligência qualificada no interior resolvendo problemas de recursos hídricos, agronegócio e desenvolvimento social.</p>
+                <p>O DataSertão rompe a barreira da concentração tecnológica nos grandes centros. Capacitamos estudantes
+                    de TI com um curso prático de Machine Learning focado em modelos aplicáveis à realidade local do
+                    Sertão.</p>
+                <p>Formando do desenvolvedor básico ao investigador de dados, criamos um Ecossistema de Permanência.
+                    Fixamos a inteligência qualificada no interior resolvendo problemas de recursos hídricos,
+                    agronegócio e desenvolvimento social.</p>
                 <div class="tags">
                     <span class="badge">Justiça Digital</span>
                     <span class="badge">Eficiência</span>
@@ -154,22 +164,23 @@
     <section id="pilares" class="container">
         <h2 class="font-press fade-up">Pilares</h2>
         <div class="pilares-grid fade-up">
-            
+
             <div class="card">
                 <div class="card-pixel"></div>
                 <div class="card-icon">
                     <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
                         <!-- Cobra Python pixel -->
-                        <rect x="2" y="2" width="6" height="6" fill="var(--c-cyan)"/>
-                        <rect x="4" y="3" width="1" height="1" fill="#000"/>
-                        <rect x="8" y="8" width="6" height="6" fill="var(--c-orange)"/>
-                        <rect x="11" y="12" width="1" height="1" fill="#000"/>
-                        <rect x="4" y="8" width="4" height="2" fill="var(--c-cyan)"/>
-                        <rect x="8" y="6" width="4" height="2" fill="var(--c-orange)"/>
+                        <rect x="2" y="2" width="6" height="6" fill="var(--c-cyan)" />
+                        <rect x="4" y="3" width="1" height="1" fill="#000" />
+                        <rect x="8" y="8" width="6" height="6" fill="var(--c-orange)" />
+                        <rect x="11" y="12" width="1" height="1" fill="#000" />
+                        <rect x="4" y="8" width="4" height="2" fill="var(--c-cyan)" />
+                        <rect x="8" y="6" width="4" height="2" fill="var(--c-orange)" />
                     </svg>
                 </div>
                 <h3 class="font-press card-title">Ecossistema Python</h3>
-                <p class="card-body text-muted">A base da computação científica. Manipulação eficiente de grandes volumes de dados usando Pandas e NumPy no Google Colab.</p>
+                <p class="card-body text-muted">A base da computação científica. Manipulação eficiente de grandes
+                    volumes de dados usando Pandas e NumPy no Google Colab.</p>
             </div>
 
             <div class="card">
@@ -177,22 +188,23 @@
                 <div class="card-icon">
                     <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
                         <!-- Neuronio / ML pixel -->
-                        <rect x="7" y="2" width="2" height="2" fill="var(--c-cyan)"/>
-                        <rect x="3" y="7" width="2" height="2" fill="var(--c-cyan)"/>
-                        <rect x="11" y="7" width="2" height="2" fill="var(--c-cyan)"/>
-                        <rect x="7" y="12" width="2" height="2" fill="var(--c-cyan)"/>
-                        
-                        <rect x="5" y="4" width="2" height="2" fill="var(--c-text-muted)"/>
-                        <rect x="9" y="4" width="2" height="2" fill="var(--c-text-muted)"/>
-                        <rect x="5" y="10" width="2" height="2" fill="var(--c-text-muted)"/>
-                        <rect x="9" y="10" width="2" height="2" fill="var(--c-text-muted)"/>
-                        
-                        <rect x="7" y="7" width="2" height="2" fill="var(--c-orange)"/>
-                        <rect x="6" y="8" width="4" height="1" fill="var(--c-orange)"/>
+                        <rect x="7" y="2" width="2" height="2" fill="var(--c-cyan)" />
+                        <rect x="3" y="7" width="2" height="2" fill="var(--c-cyan)" />
+                        <rect x="11" y="7" width="2" height="2" fill="var(--c-cyan)" />
+                        <rect x="7" y="12" width="2" height="2" fill="var(--c-cyan)" />
+
+                        <rect x="5" y="4" width="2" height="2" fill="var(--c-text-muted)" />
+                        <rect x="9" y="4" width="2" height="2" fill="var(--c-text-muted)" />
+                        <rect x="5" y="10" width="2" height="2" fill="var(--c-text-muted)" />
+                        <rect x="9" y="10" width="2" height="2" fill="var(--c-text-muted)" />
+
+                        <rect x="7" y="7" width="2" height="2" fill="var(--c-orange)" />
+                        <rect x="6" y="8" width="4" height="1" fill="var(--c-orange)" />
                     </svg>
                 </div>
                 <h3 class="font-press card-title">Machine Learning</h3>
-                <p class="card-body text-muted">Aprendizado Supervisionado. Domínio em modelos clássicos e robustos como Regressão Linear, Logística e KNN.</p>
+                <p class="card-body text-muted">Aprendizado Supervisionado. Domínio em modelos clássicos e robustos como
+                    Regressão Linear, Logística e KNN.</p>
             </div>
 
             <div class="card">
@@ -200,14 +212,15 @@
                 <div class="card-icon">
                     <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
                         <!-- Engrenagem PBL pixel -->
-                        <rect x="6" y="2" width="4" height="12" fill="var(--c-gold)"/>
-                        <rect x="2" y="6" width="12" height="4" fill="var(--c-gold)"/>
-                        <rect x="4" y="4" width="8" height="8" fill="var(--c-gold)"/>
-                        <rect x="6" y="6" width="4" height="4" fill="var(--c-bg-2)"/>
+                        <rect x="6" y="2" width="4" height="12" fill="var(--c-gold)" />
+                        <rect x="2" y="6" width="12" height="4" fill="var(--c-gold)" />
+                        <rect x="4" y="4" width="8" height="8" fill="var(--c-gold)" />
+                        <rect x="6" y="6" width="4" height="4" fill="var(--c-bg-2)" />
                     </svg>
                 </div>
                 <h3 class="font-press card-title">PBL e Extensão</h3>
-                <p class="card-body text-muted">Aprendizagem Baseada em Problemas. Utilização da "zona de desenvolvimento proximal" da comunidade local para inovação.</p>
+                <p class="card-body text-muted">Aprendizagem Baseada em Problemas. Utilização da "zona de
+                    desenvolvimento proximal" da comunidade local para inovação.</p>
             </div>
 
         </div>
@@ -216,7 +229,7 @@
     <!-- 5. CRONOGRAMA -->
     <section id="cronograma" class="container">
         <h2 class="font-press fade-up">Cronograma</h2>
-        
+
         <div class="progress-container fade-up">
             <div class="progress-header">
                 <span>JORNADA 2026</span>
@@ -228,7 +241,7 @@
         </div>
 
         <div class="timeline fade-up">
-            
+
             <div class="timeline-item">
                 <span class="timeline-month font-press">Maio 2026</span>
                 <h3 class="timeline-title font-vt">Mobilização e Seleção</h3>
@@ -266,24 +279,13 @@
     <section id="equipe" class="container">
         <h2 class="font-press fade-up">Equipe</h2>
         <div class="equipe-grid fade-up">
-            
-            <div class="equipe-card">
-                <div class="avatar">
-                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="5" y="2" width="6" height="6" fill="currentColor"/>
-                        <rect x="3" y="9" width="10" height="7" fill="currentColor"/>
-                    </svg>
-                </div>
-                <h3 class="equipe-nome font-vt">Professor João</h3>
-                <span class="equipe-cargo font-press text-cyan">Orientador do Projeto</span>
-                <p class="text-muted">Responsável pelas aulas de Live Coding, teoria dos algoritmos e estruturação técnica do Núcleo de Pesquisa.</p>
-            </div>
+
 
             <div class="equipe-card">
                 <div class="avatar">
                     <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="5" y="2" width="6" height="6" fill="currentColor"/>
-                        <rect x="3" y="9" width="10" height="7" fill="currentColor"/>
+                        <rect x="5" y="2" width="6" height="6" fill="currentColor" />
+                        <rect x="3" y="9" width="10" height="7" fill="currentColor" />
                     </svg>
                 </div>
                 <h3 class="equipe-nome font-vt">Giselle Souza</h3>
@@ -294,8 +296,21 @@
             <div class="equipe-card">
                 <div class="avatar">
                     <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="5" y="2" width="6" height="6" fill="currentColor"/>
-                        <rect x="3" y="9" width="10" height="7" fill="currentColor"/>
+                        <rect x="5" y="2" width="6" height="6" fill="currentColor" />
+                        <rect x="3" y="9" width="10" height="7" fill="currentColor" />
+                    </svg>
+                </div>
+                <h3 class="equipe-nome font-vt">Professor João</h3>
+                <span class="equipe-cargo font-press text-cyan">Orientador do Projeto</span>
+                <p class="text-muted">Responsável pelas aulas de Live Coding, teoria dos algoritmos e estruturação
+                    técnica do Núcleo de Pesquisa.</p>
+            </div>
+
+            <div class="equipe-card">
+                <div class="avatar">
+                    <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="5" y="2" width="6" height="6" fill="currentColor" />
+                        <rect x="3" y="9" width="10" height="7" fill="currentColor" />
                     </svg>
                 </div>
                 <h3 class="equipe-nome font-vt">Victor Kauê</h3>
@@ -309,7 +324,7 @@
     <!-- 7. OUTPUT -->
     <section id="output" class="container">
         <div class="output-grid fade-up">
-            
+
             <div class="output-card">
                 <div class="output-num">15+</div>
                 <div class="output-label">ALUNOS<br>CERTIFICADOS</div>
@@ -346,14 +361,19 @@
     <!-- 9. CTA FINAL -->
     <section id="cta">
         <div class="cta-bg">
-             <svg width="100%" height="100%" viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="image-rendering: pixelated;">
-                <path d="M0 150 L0 100 L200 80 L400 110 L600 70 L800 100 L1000 60 L1000 150 Z" fill="var(--c-orange)" opacity="0.1"/>
-                <path d="M0 150 L0 120 L300 90 L500 130 L700 80 L900 120 L1000 90 L1000 150 Z" fill="var(--c-brown)" opacity="0.2"/>
+            <svg width="100%" height="100%" viewBox="0 0 1000 150" preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg" style="image-rendering: pixelated;">
+                <path d="M0 150 L0 100 L200 80 L400 110 L600 70 L800 100 L1000 60 L1000 150 Z" fill="var(--c-orange)"
+                    opacity="0.1" />
+                <path d="M0 150 L0 120 L300 90 L500 130 L700 80 L900 120 L1000 90 L1000 150 Z" fill="var(--c-brown)"
+                    opacity="0.2" />
             </svg>
         </div>
         <div class="container cta-content fade-up">
-            <h2 class="font-press">"A capacitação estratégica abrirá as portas em Maio de 2026. Prepare-se para florescer e transformar o silêncio do sertão em vanguarda de inteligência de dados."</h2>
-            <a href="#inscreva-se" class="btn btn-primary" style="font-size: 24px; padding: 1rem 2rem;">Participar do Movimento</a>
+            <h2 class="font-press">"A capacitação estratégica abrirá as portas em Maio de 2026. Prepare-se para
+                florescer e transformar o silêncio do sertão em vanguarda de inteligência de dados."</h2>
+            <a href="#inscreva-se" class="btn btn-primary" style="font-size: 24px; padding: 1rem 2rem;">Participar do
+                Movimento</a>
         </div>
     </section>
 
@@ -363,7 +383,8 @@
             <div class="footer-grid">
                 <div>
                     <a href="#" class="logo font-press footer-logo">DATA<span class="text-orange">SERTÃO</span></a>
-                    <p class="footer-desc">Projeto de ensino, extensão e pesquisa em Machine Learning do IFSertãoPE, Campus Floresta.</p>
+                    <p class="footer-desc">Projeto de ensino, extensão e pesquisa em Machine Learning do IFSertãoPE,
+                        Campus Floresta.</p>
                 </div>
                 <div>
                     <h4 class="font-press footer-title">Navegação</h4>
@@ -394,4 +415,5 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="js/main.js"></script>
 </body>
+
 </html>
