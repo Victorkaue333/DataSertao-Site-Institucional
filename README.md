@@ -82,8 +82,8 @@ DataSertao-Site-Institucional/
 ## 👥 Equipe Técnica:
 
 - **Prof. João Vila Nova:** Coordenador.
-- **Victor Kauê:** Bolsista & Desenvolvimento.
-- **Giselle Souza:** Bolsista & Mentoria.
+- **Victor Kauê:** Bolsista.
+- **Giselle Souza:** Bolsista.
 
 ---
 
