@@ -4,7 +4,7 @@
 [![Projeto de Extensão](https://img.shields.io/badge/Projeto-Extens%C3%A3o%20%26%20Pesquisa-1B8B3D?style=for-the-badge)](https://www.ifsertao-pe.edu.br/)
 [![Tech Stack](https://img.shields.io/badge/Stack-HTML5%20%7C%20CSS3%20%7C%20JS-E07B1C?style=for-the-badge)]()
 
-Este repositório contém o **Site Institucional** oficial do projeto **DataSertão**. Uma iniciativa pioneira que articula ensino, extensão e pesquisa para democratizar o acesso à Inteligência Artificial e Machine Learning no Semiárido Pernambucano, com base em Floresta-PE.
+Este repositório contém o **Site Institucional** oficial do projeto **DataSertão**. Uma iniciativa pioneira que articula ensino, extensão e pesquisa para democratizar o acesso à Inteligência Artificial e Machine Learning no Semiárido Pernambucano, com base em Floresta-PE. Através de uma interface moderna e responsiva, o site apresenta a missão, objetivos, equipe e resultados do projeto, além de servir como um hub de comunicação para a comunidade acadêmica e regional.
 
 ---
 
