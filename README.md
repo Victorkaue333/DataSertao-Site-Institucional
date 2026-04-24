@@ -71,6 +71,8 @@ DataSertao-Site-Institucional/
 
 ## 📅 Jornada 2026:
 
+Com execução prevista entre maio e outubro de 2026, o projeto segue um cronograma estratégico para garantir a máxima absorção do conteúdo e impacto regional:
+
 1. **Maio:** Mobilização e Seleção.
 2. **Junho:** Fundamentos de Dados (Pandas & NumPy).
 3. **Julho:** Modelagem Preditiva (Regressão & KNN).
